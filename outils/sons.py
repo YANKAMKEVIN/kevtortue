@@ -78,41 +78,40 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
 PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
-    for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
-
-
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
+def goutte(midi: float, seconds: float = 0.3) -> np.ndarray:
+    """Goutte d'eau : une note qui glisse vers l'aigu, comme un « ploc », sur une lamelle douce."""
+    x = t(seconds)
+    f = hz(midi) * (1 + 0.6 * np.exp(-x * 30))
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+    ploc = np.sin(phase) * np.exp(-x * 18) * np.minimum(1, x * 600)
+    return ploc + 0.5 * lamelle(midi, seconds)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def gouttes() -> None:
+    """De l'eau peinte : six gouttes qui montent, plus aiguës quand l'eau d'un seul tenant grandit."""
+    for i, midi in enumerate(PENTA):
+        ecrire(f"goutte_{i}", goutte(midi), 0.7)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
+def sable() -> None:
+    """Sable sûr : un petit grattement doux, comme une main qui tasse le sable."""
+    x = t(0.16)
+    grain = passe_bas(bruit(0.16), 0.35) * np.exp(-x * 22) * np.minimum(1, x * 300)
+    ecrire("sable", grain + 0.3 * lamelle(67, 0.16), 0.5)
+
+
+def efface() -> None:
+    """Case effacée : un souffle bref qui retombe."""
+    x = t(0.14)
+    ecrire("efface", passe_bas(bruit(0.14), 0.18) * np.sin(np.pi * x / 0.14) ** 2, 0.4)
+
+
+def fixe() -> None:
+    """Un nombre ou un récif touché : un « toc » sourd et court, sans agressivité."""
+    x = t(0.2)
     f = 150 * np.exp(-x * 9) + 70
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    ecrire("fixe", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.2), 0.3) * np.exp(-x * 60), 0.6)
 
 
 def annuler() -> None:
@@ -156,7 +155,7 @@ def echec() -> None:
 
 
 def coffre() -> None:
-    """Coffre : une pluie de notes vers l'aigu."""
+    """Nid qui éclot : une pluie de notes vers l'aigu."""
     mix = np.zeros(int(1.4 * RATE))
     for i, midi in enumerate((72, 76, 79, 84, 88, 91, 96)):
         pose(mix, lamelle(midi, 0.7), i * 0.06, 0.9 - i * 0.05)
@@ -212,6 +211,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (gouttes, sable, efface, fixe, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

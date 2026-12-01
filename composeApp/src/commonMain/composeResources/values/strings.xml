@@ -1,111 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Lagune\nde la tortue</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_daily_locked">Marée du jour dès le niveau %1$d</string>
+    <string name="home_daily_done">Marée du jour réussie</string>
+    <string name="home_daily_pitch">Une lagune par jour, la même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Nid dans %1$d niveau</item>
+        <item quantity="other">Nid dans %1$d niveaux</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Étapes de la route -->
+    <string name="stage_0">Lagune Ébrié</string>
+    <string name="stage_1">Delta du Saloum</string>
+    <string name="stage_2">Lac Nokoué</string>
+    <string name="stage_3">Baie de Loango</string>
+    <string name="stage_4">Île de Poilão</string>
+    <string name="stage_5">Archipel des Bijagós</string>
 
     <!-- Partie -->
     <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
+    <string name="game_daily">Marée du jour</string>
     <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_beyond">Au large</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
+    <string name="game_remaining_short">eau</string>
+    <string name="game_remaining_unknown">Eau à peindre : taille inconnue</string>
     <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
+        <item quantity="one">%1$d case d’eau à peindre</item>
+        <item quantity="other">%1$d cases d’eau à peindre</item>
     </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
+    <string name="board_label">Lagune de %1$d sur %2$d cases</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Ligne %1$d, colonne %2$d : %3$s</string>
+    <string name="cell_empty">vide</string>
+    <string name="cell_water">eau</string>
+    <string name="cell_sand">sable sûr</string>
+    <plurals name="cell_clue">
+        <item quantity="one">île de %1$d case</item>
+        <item quantity="other">île de %1$d cases</item>
+    </plurals>
+    <string name="cell_mystery">île mystère</string>
+    <string name="cell_reef">récif, toujours de l’eau</string>
+    <string name="cell_fault">, en faute</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
+    <string name="lesson_water">Touche une case : elle devient de l’eau. Entoure le 1 d’eau.</string>
+    <string name="lesson_island">Chaque nombre est une île de cette taille. Tout le reste est de l’eau.</string>
+    <string name="lesson_pool">Jamais de carré d’eau 2×2 : l’eau se tient d’un seul tenant.</string>
+    <string name="lesson_sand">Touche deux fois : sable sûr, un bout d’île. Trois fois : la case s’efface.</string>
+    <plurals name="touched_clue">
+        <item quantity="one">Une île de %1$d case pousse ici : son nombre ne bouge pas.</item>
+        <item quantity="other">Une île de %1$d cases pousse ici : son nombre ne bouge pas.</item>
+    </plurals>
+    <string name="touched_mystery">Île mystère : sa taille, c’est à toi de la trouver.</string>
+    <string name="touched_reef">Un récif : c’est toujours de l’eau.</string>
+    <string name="hint_island_full">Cette île a sa taille : la case qui clignote est de l’eau.</string>
+    <string name="hint_separate">Cette case toucherait deux îles : c’est de l’eau.</string>
+    <string name="hint_overflow">Ici, une île deviendrait trop grande : c’est de l’eau.</string>
+    <string name="hint_pool">Trois cases d’eau en carré : la quatrième est une île.</string>
+    <string name="hint_unreachable">Aucune île n’a la place de venir jusqu’ici : c’est de l’eau.</string>
+    <string name="hint_island_exit">Cette île doit grandir et n’a qu’une sortie : c’est une île.</string>
+    <string name="hint_water_exit">Cette eau doit rejoindre le reste et n’a qu’une sortie : c’est de l’eau.</string>
+    <string name="hint_sand_exit">Ce sable doit rejoindre un nombre et n’a qu’une sortie : c’est une île.</string>
+    <string name="hint_try_land">Si c’était une île, %1$s. C’est donc de l’eau.</string>
+    <string name="hint_try_water">Si c’était de l’eau, %1$s. C’est donc une île.</string>
+    <string name="hint_wrong">La case qui clignote est mal peinte : reprends-la.</string>
+    <string name="hint_none">Rien à conseiller ici : à toi de jouer.</string>
+    <string name="dead_end">La lagune est pleine, mais une case cloche. Annule un coup !</string>
     <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="feature_big_islands">les grandes îles</string>
+    <string name="feature_reefs">les récifs, toujours dans l’eau</string>
+    <string name="feature_mystery">les îles mystère</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">un carré d’eau se formerait</string>
+    <string name="because_cut">l’eau serait coupée</string>
+    <string name="because_big">une île serait trop grande</string>
+    <string name="because_small">une île resterait trop petite</string>
+    <string name="because_two">une île aurait deux nombres</string>
+    <string name="because_none">une île n’aurait pas de nombre</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta partie est gardée, case par case.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
+    <string name="win_title_0">Lagune dessinée !</string>
+    <string name="win_title_1">Toutes les îles !</string>
+    <string name="win_title_2">Mer d’huile !</string>
+    <string name="win_title_3">Belle marée !</string>
+    <string name="win_title_4">Cap tenu !</string>
+    <string name="win_title_5">Terre en vue !</string>
+    <string name="win_title_6">Eaux claires !</string>
+    <string name="win_title_7">Bravo, capitaine !</string>
     <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
     <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
+    <string name="win_praise_1">La lagune est dessinée, avec un coup de pouce.</string>
+    <plurals name="win_water">
+        <item quantity="one">%1$d case d’eau d’un seul tenant, pas une de trop.</item>
+        <item quantity="other">%1$d cases d’eau d’un seul tenant, pas une de trop.</item>
+    </plurals>
+    <string name="win_chest_open">Le nid éclot ! La tortue de « %1$s » rejoint ton carnet.</string>
     <string name="win_unlock">Au prochain niveau : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
-    <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">Carré d’eau !</string>
+    <string name="lost_pool_text">Quatre cases d’eau en carré, c’est interdit : l’une d’elles est une île.</string>
+    <string name="lost_cut_title">Eau coupée !</string>
+    <string name="lost_cut_text">Toute l’eau doit se tenir d’un seul tenant. Ici, une flaque est coupée du reste.</string>
+    <string name="lost_big_title">Île trop grande !</string>
+    <string name="lost_big_text">Cette île a plus de cases que son nombre.</string>
+    <string name="lost_small_title">Île trop petite !</string>
+    <string name="lost_small_text">L’eau enferme cette île avant qu’elle atteigne son nombre.</string>
+    <string name="lost_two_title">Deux nombres, une île !</string>
+    <string name="lost_two_text">Chaque île ne contient qu’un seul nombre : sépare-les par de l’eau.</string>
+    <string name="lost_none_title">Île sans nombre !</string>
+    <string name="lost_none_text">Ce sable est enfermé sans nombre : chaque île en contient un.</string>
     <string name="lost_undo">Annuler le dernier coup</string>
     <string name="lost_restart">Recommencer</string>
 
@@ -115,27 +145,27 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
+    <string name="how_1">Chaque nombre est le germe d’une île de cette taille. Chaque île contient un seul nombre.</string>
+    <string name="how_2">Touche une case : eau. Encore : sable sûr, un bout d’île. Encore : la case s’efface.</string>
+    <string name="how_3">Toute l’eau se tient d’un seul tenant, sans jamais former de carré d’eau 2×2.</string>
     <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Carnet de la lagune</string>
     <string name="album_progress">%1$d / %2$d niveaux</string>
     <string name="album_locked">S’ouvre au niveau %1$d</string>
-    <string name="album_stamp_done">Tampon obtenu</string>
-    <string name="album_stamp_todo">Tampon à gagner</string>
+    <string name="album_stamp_done">Tortue éclose</string>
+    <string name="album_stamp_todo">Nid à faire éclore</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d niveau gagné au large.</item>
+        <item quantity="other">Et %1$d niveaux gagnés au large.</item>
     </plurals>
 </resources>

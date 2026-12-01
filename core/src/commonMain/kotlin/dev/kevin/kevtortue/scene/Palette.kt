@@ -40,6 +40,7 @@ object Palette {
 
     const val SHADOW = 0x33301808L
     const val SCRIM = 0xB82A1608L
+    const val SCRIM_LIGHT = 0x702A1608L
     const val SCRIM_OPAQUE = 0xFF2A1608L
 
     /** Les couleurs qui portent une règle sur le plateau : elles doivent rester distinctes pour tous. */
