@@ -4,12 +4,11 @@ import dev.kevin.kevtortue.domain.generator.GenParams
 import dev.kevin.kevtortue.domain.generator.LevelGenerator
 import dev.kevin.kevtortue.domain.model.Level
 
-/** Le départ du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
+/** La marée du jour : une lagune par jour, la même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS =
-        GenParams(7, 7, buses = 13, dests = 5, slots = 5, window = 4, longRatio = 0.25, stalls = 2, jam = 4, minLayers = 3)
+    private val PARAMS = GenParams(7, 7, maxIsland = 7, land = 0.42, reefs = 2, minHypotheses = 1, maxHypotheses = 3)
 
-    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
+    fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day * DAY_STEP)
 
     /** Série après une victoire le jour [day], sachant la dernière victoire [lastDay] et la série [streak]. */
     fun nextStreak(
@@ -31,4 +30,5 @@ object Daily {
     ): Int = if (day - lastDay <= 1) streak else 0
 
     private const val DAY_SEED = 500_000L
+    private const val DAY_STEP = 104_729L
 }

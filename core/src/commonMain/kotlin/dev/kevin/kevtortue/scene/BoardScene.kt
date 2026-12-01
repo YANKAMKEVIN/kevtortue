@@ -2,156 +2,111 @@ package dev.kevin.kevtortue.scene
 
 import dev.kevin.kevtortue.domain.model.GameState
 import dev.kevin.kevtortue.domain.model.Level
-import dev.kevin.kevtortue.domain.model.MoveEvent
+import dev.kevin.kevtortue.domain.model.Mark
+import dev.kevin.kevtortue.domain.model.MoveResult
+import dev.kevin.kevtortue.domain.model.Status
+import dev.kevin.kevtortue.domain.rules.Analysis
+import dev.kevin.kevtortue.domain.rules.Grid
 
 /** Durées des animations, en millisecondes. Tout à zéro en mode rapide (parcours automatisés). */
 data class Timing(
-    val exitMs: Long = 420,
-    val hopMs: Long = 230,
-    val hopGapMs: Long = 75,
-    val leavePauseMs: Long = 110,
-    val leaveMs: Long = 380,
+    val paintMs: Long = 220,
     val bumpMs: Long = 320,
+    val breachMs: Long = 360,
+    val waveMs: Long = 520,
+    val waveStepMs: Long = 45,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0)
     }
 }
 
-enum class BusPhase { YARD, EXITING, DOCKED, LEAVING, GONE }
+enum class CueKind { WATER, SAND, CLEAR }
 
-/** Où en est un minibus à un instant donné. */
-data class BusPose(
-    val phase: BusPhase,
-    /** Avancement de la phase (0..1) pour EXITING et LEAVING. */
-    val progress: Float,
-    val slot: Int,
-    /** Avancement du sursaut « bloqué » (0..1), ou -1. */
-    val bump: Float,
-    val boarded: Int,
-)
-
-enum class CueKind { EXIT, HOP, DEPART }
-
-/** Un son à jouer à l'instant [at] ; [step] monte d'un cran à chaque voyageur du même minibus. */
+/** Un son à jouer à l'instant [at] ; [step] monte avec la taille de l'eau touchée. */
 data class Cue(
     val at: Long,
     val kind: CueKind,
     val step: Int = 0,
 )
 
-/** Un voyageur en train de sauter de la file vers son minibus. */
-data class Hop(
-    val traveler: Int,
-    val busId: Int,
-    val seat: Int,
-    val progress: Float,
-)
-
 /**
- * La scène animée du plateau, en Kotlin pur : elle transforme les événements des règles en une
- * chronologie (sortie du minibus, montée des voyageurs un par un, départ) que l'écran lit à chaque image.
- * Le joueur peut rejouer pendant une animation : les chronologies se chevauchent sans se gêner.
+ * La scène animée du plateau, en Kotlin pur : elle note quand chaque case a changé, quand un nombre a
+ * été touché, quand une règle a cassé et quand la lagune est gagnée ; l'écran la lit à chaque image et
+ * ne redessine que tant que [animating] est vrai.
  */
 class BoardScene(
     private val level: Level,
     private val timing: Timing = Timing(),
 ) {
-    private val exitAt = LongArray(level.buses.size) { NEVER }
-    private val leaveAt = LongArray(level.buses.size) { NEVER }
-    private val bumpAt = LongArray(level.buses.size) { NEVER }
-    private val slotOf = IntArray(level.buses.size) { -1 }
-    private val hopAt = LongArray(level.queue.size) { NEVER }
-    private val hopBus = IntArray(level.queue.size) { -1 }
-    private val hopSeat = IntArray(level.queue.size) { -1 }
-    private var lastHopAt = PAST
+    private val changedAt = LongArray(level.size) { PAST }
+    private val previous = Array(level.size) { Mark.EMPTY }
+    private val bumpAt = LongArray(level.size) { PAST }
+    private var breachAt = PAST
+    private var wonAt = NEVER
 
     /** Instant où toutes les animations lancées seront finies. */
     var settleAt: Long = PAST
         private set
 
-    /** Remet la scène dans l'état [state], sans animation (reprise, annulation, nouveau niveau). */
-    fun reset(state: GameState) {
-        exitAt.fill(NEVER)
-        leaveAt.fill(NEVER)
-        bumpAt.fill(NEVER)
-        slotOf.fill(-1)
-        hopAt.fill(NEVER)
-        hopBus.fill(-1)
-        lastHopAt = PAST
+    /** Remet la scène au repos (reprise, annulation, nouveau niveau). */
+    fun reset() {
+        changedAt.fill(PAST)
+        previous.fill(Mark.EMPTY)
+        bumpAt.fill(PAST)
+        breachAt = PAST
+        wonAt = NEVER
         settleAt = PAST
-        val boarded = IntArray(level.buses.size)
-        state.quay.forEachIndexed { slot, docked ->
-            if (docked != null) {
-                exitAt[docked.busId] = PAST
-                slotOf[docked.busId] = slot
-                boarded[docked.busId] = docked.boarded
-            }
-        }
-        level.buses.forEach { bus ->
-            if (!state.inYard(bus.id) && exitAt[bus.id] == NEVER) {
-                exitAt[bus.id] = PAST
-                leaveAt[bus.id] = PAST
-            }
-        }
-        // Les voyageurs déjà partis : on ne retient que ceux assis dans un minibus encore à quai.
-        var next = 0
-        state.quay.filterNotNull().forEach { docked ->
-            repeat(docked.boarded) { seat ->
-                if (next < state.served) {
-                    hopAt[next] = PAST
-                    hopBus[next] = docked.busId
-                    hopSeat[next] = seat
-                    next++
-                }
-            }
-        }
-        for (i in next until state.served) hopAt[i] = PAST
     }
 
-    /** Programme les animations d'un coup joué à l'instant [now] ; renvoie les sons à jouer, dans l'ordre. */
+    /** Programme l'animation d'un toucher joué à l'instant [now] ; renvoie le son à jouer. */
     fun apply(
-        events: List<MoveEvent>,
+        move: MoveResult.Marked,
         now: Long,
-    ): List<Cue> {
-        val cues = ArrayList<Cue>()
-        for (event in events) {
-            when (event) {
-                is MoveEvent.Exited -> {
-                    exitAt[event.busId] = now
-                    slotOf[event.busId] = event.slot
-                    settle(now + timing.exitMs)
-                    cues += Cue(now, CueKind.EXIT)
-                }
-                is MoveEvent.Boarded -> {
-                    val arrival = exitAt[event.busId] + timing.exitMs
-                    val start = maxOf(now, arrival, if (lastHopAt == PAST) now else lastHopAt + timing.hopGapMs)
-                    hopAt[event.traveler] = start
-                    hopBus[event.traveler] = event.busId
-                    hopSeat[event.traveler] = event.seat
-                    lastHopAt = start
-                    settle(start + timing.hopMs)
-                    cues += Cue(start + timing.hopMs, CueKind.HOP, event.seat)
-                }
-                is MoveEvent.Departed -> {
-                    val start = maxOf(now, lastHopAt + timing.hopMs + timing.leavePauseMs)
-                    leaveAt[event.busId] = start
-                    settle(start + timing.leaveMs)
-                    cues += Cue(start, CueKind.DEPART)
-                }
+    ): Cue {
+        val state = move.state
+        changedAt[move.cell] = now
+        previous[move.cell] = move.from
+        settle(now + timing.paintMs)
+        when (state.status) {
+            Status.LOST -> {
+                breachAt = now + timing.paintMs
+                settle(breachAt + timing.breachMs)
             }
+            Status.WON -> {
+                wonAt = now + timing.paintMs
+                settle(wonAt + waveSpan())
+            }
+            Status.PLAYING -> Unit
         }
-        return cues
+        return when (state.marks[move.cell]) {
+            Mark.WATER -> Cue(now, CueKind.WATER, waterStep(state, move.cell))
+            Mark.SAND -> Cue(now, CueKind.SAND)
+            Mark.EMPTY -> Cue(now, CueKind.CLEAR)
+        }
     }
 
-    /** Le minibus [busId], bloqué, sursaute à l'instant [now]. */
+    /** Taille de l'eau d'un seul tenant autour de la case, ramenée à [STEPS] crans. */
+    private fun waterStep(
+        state: GameState,
+        cell: Int,
+    ): Int {
+        val a = Analysis(Grid.of(state))
+        val group = a.waterOf[cell]
+        val size = if (group >= 0) a.water[group].size else 1
+        return ((size - 1) / STEP_CELLS).coerceIn(0, STEPS - 1)
+    }
+
+    /** Le nombre ou le récif [cell] a été touché : il sursaute. */
     fun bump(
-        busId: Int,
+        cell: Int,
         now: Long,
     ) {
-        bumpAt[busId] = now
+        bumpAt[cell] = now
         settle(now + timing.bumpMs)
     }
+
+    private fun waveSpan(): Long = timing.waveMs + (level.width + level.height) * timing.waveStepMs
 
     private fun settle(at: Long) {
         if (at > settleAt) settleAt = at
@@ -159,56 +114,38 @@ class BoardScene(
 
     fun animating(now: Long): Boolean = now < settleAt
 
-    fun busPose(
-        busId: Int,
+    /** Avancement (0..1) du changement de la case [cell] ; 1 au repos. */
+    fun paint(
+        cell: Int,
         now: Long,
-    ): BusPose {
-        val bump = if (bumpAt[busId] != NEVER && now < bumpAt[busId] + timing.bumpMs) ratio(now, bumpAt[busId], timing.bumpMs) else -1f
-        val slot = slotOf[busId]
-        val boarded = boarded(busId, now)
-        return when {
-            exitAt[busId] == NEVER || now < exitAt[busId] -> BusPose(BusPhase.YARD, 0f, -1, bump, 0)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] + timing.leaveMs -> BusPose(BusPhase.GONE, 1f, slot, -1f, boarded)
-            leaveAt[busId] != NEVER && now >= leaveAt[busId] ->
-                BusPose(BusPhase.LEAVING, ratio(now, leaveAt[busId], timing.leaveMs), slot, -1f, boarded)
-            now < exitAt[busId] + timing.exitMs -> BusPose(BusPhase.EXITING, ratio(now, exitAt[busId], timing.exitMs), slot, -1f, boarded)
-            else -> BusPose(BusPhase.DOCKED, 1f, slot, -1f, boarded)
-        }
-    }
+    ): Float = ratio(now, changedAt[cell], timing.paintMs)
 
-    /** Voyageurs assis dans le minibus [busId] à l'instant [now]. */
-    fun boarded(
-        busId: Int,
+    /** Peinture d'avant le dernier changement de la case (pour le fondu). */
+    fun previous(cell: Int): Mark = previous[cell]
+
+    /** Avancement du sursaut d'une case fixe (0..1), ou -1 au repos. */
+    fun bounce(
+        cell: Int,
         now: Long,
-    ): Int {
-        var count = 0
-        for (i in hopAt.indices) {
-            if (hopBus[i] == busId && hopAt[i] != NEVER && now >= hopAt[i] + timing.hopMs) count++
-        }
-        return count
+    ): Float = if (now < bumpAt[cell] + timing.bumpMs && now >= bumpAt[cell]) ratio(now, bumpAt[cell], timing.bumpMs) else -1f
+
+    /** Éclat (0..1) des cases en faute juste après l'échec ; 1 ensuite tant que l'échec dure. */
+    fun breach(now: Long): Float = if (breachAt == PAST || now < breachAt) 0f else ratio(now, breachAt, timing.breachMs)
+
+    /** La vague de victoire passe sur la case [cell] : 0 avant, 1 au sommet, 0 après. */
+    fun wave(
+        cell: Int,
+        now: Long,
+    ): Float {
+        if (wonAt == NEVER) return 0f
+        val start = wonAt + (level.x(cell) + level.y(cell)) * timing.waveStepMs
+        if (now < start || timing.waveMs <= 0) return 0f
+        val t = (now - start).toFloat() / timing.waveMs
+        return if (t >= 1f) 0f else 1f - kotlin.math.abs(2 * t - 1)
     }
 
-    /** Nombre de voyageurs partis de la file à l'instant [now], fractionnaire pendant un saut : la file avance en douceur. */
-    fun queueOffset(now: Long): Float {
-        var offset = 0f
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            offset += if (now >= at + timing.hopMs) 1f else ratio(now, at, timing.hopMs)
-        }
-        return offset
-    }
-
-    /** Voyageurs en plein saut à l'instant [now]. */
-    fun hops(now: Long): List<Hop> {
-        val list = ArrayList<Hop>()
-        for (i in hopAt.indices) {
-            val at = hopAt[i]
-            if (at == NEVER || now < at) break
-            if (now < at + timing.hopMs) list += Hop(i, hopBus[i], hopSeat[i], ratio(now, at, timing.hopMs))
-        }
-        return list
-    }
+    /** Vrai une fois la vague de victoire lancée. */
+    fun won(now: Long): Boolean = wonAt != NEVER && now >= wonAt
 
     private fun ratio(
         now: Long,
@@ -216,8 +153,11 @@ class BoardScene(
         duration: Long,
     ): Float = if (duration <= 0) 1f else ((now - start).toFloat() / duration).coerceIn(0f, 1f)
 
-    private companion object {
-        const val NEVER = Long.MAX_VALUE
-        const val PAST = Long.MIN_VALUE / 4
+    companion object {
+        /** Crans de hauteur du son de l'eau (autant que de notes dans la banque). */
+        const val STEPS = 6
+        private const val STEP_CELLS = 3
+        private const val NEVER = Long.MAX_VALUE
+        private const val PAST = Long.MIN_VALUE / 4
     }
 }

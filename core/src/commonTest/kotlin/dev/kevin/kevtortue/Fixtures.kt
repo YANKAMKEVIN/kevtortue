@@ -1,13 +1,12 @@
 package dev.kevin.kevtortue
 
-import dev.kevin.kevtortue.domain.model.Bus
-import dev.kevin.kevtortue.domain.model.Dest
-import dev.kevin.kevtortue.domain.model.Dir
 import dev.kevin.kevtortue.domain.model.GameState
 import dev.kevin.kevtortue.domain.model.Level
+import dev.kevin.kevtortue.domain.model.Mark
 import dev.kevin.kevtortue.domain.model.MoveResult
 import dev.kevin.kevtortue.domain.model.Progress
 import dev.kevin.kevtortue.domain.repository.ProgressRepository
+import dev.kevin.kevtortue.domain.rules.Grid
 import dev.kevin.kevtortue.domain.rules.Rules
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,35 +29,43 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Lagune écrite en lignes (`/` entre les rangées). */
+fun lagoon(rows: String): Level = Level.parse(rows.split('/'))
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/**
+ * Grille logique écrite en lignes : `~` eau, `#` terre, `.` inconnu, chiffre = nombre (terre).
+ * Le niveau sous-jacent garde les nombres.
+ */
+fun grid(rows: String): Grid {
+    val lines = rows.split('/')
+    val level = Level.parse(lines.map { line -> line.map { if (it == '#' || it == '~') '.' else it }.joinToString("") })
+    val g = Grid.fresh(level)
+    lines.forEachIndexed { y, line ->
+        line.forEachIndexed { x, c ->
+            val i = level.index(x, y)
+            when (c) {
+                '~' -> g[i] = Grid.WATER
+                '#' -> g[i] = Grid.LAND
+            }
+        }
+    }
+    return g
+}
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/** Touche les cases données, dans l'ordre (chaque toucher doit peindre). */
+fun GameState.tap(vararg cells: Int): GameState = cells.fold(this) { s, c -> (Rules.tap(s, c) as MoveResult.Marked).state }
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/** Peint de l'eau sur toutes les cases de [water] (eau = `true`). */
+fun GameState.paintWater(water: BooleanArray): GameState =
+    water.indices.fold(this) { s, i ->
+        if (water[i] && s.marks[i] != Mark.WATER && !s.level.isFixed(i)) (Rules.paint(s, i, Mark.WATER) as MoveResult.Marked).state else s
+    }
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/** Les cases d'eau de la solution, dans l'ordre. */
+fun BooleanArray.waterCells(): List<Int> = indices.filter { this[it] }
+
+/** « 1~1/~.~/1~1 » : le niveau 1, gagné en peignant la case du milieu. */
+val CROSS = lagoon("1~1/~.~/1~1")
+
+/** Lagune 3 x 3 : deux îles de 1 en haut, une île de 2 en bas à droite. */
+val SMALL = lagoon("1.1/.../..2")

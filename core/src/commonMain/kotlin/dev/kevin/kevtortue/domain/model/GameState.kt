@@ -1,79 +1,67 @@
 package dev.kevin.kevtortue.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
 enum class Status { PLAYING, WON, LOST }
 
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+/** Les règles de la lagune, telles qu'on peut les enfreindre. */
+enum class Breach {
+    /** Quatre cases d'eau en carré. */
+    POOL,
+
+    /** L'eau n'est plus d'un seul tenant. */
+    WATER_CUT,
+
+    /** Une île dépasse son nombre. */
+    ISLAND_TOO_BIG,
+
+    /** Une île n'a plus la place d'atteindre son nombre. */
+    ISLAND_TOO_SMALL,
+
+    /** Deux nombres dans la même île. */
+    TWO_NUMBERS,
+
+    /** Du sable qui ne peut rejoindre aucun nombre. */
+    NO_NUMBER,
+}
+
+/** Une règle enfreinte et les cases en faute (montrées au joueur). */
+data class Violation(
+    val breach: Breach,
+    val cells: Set<Int>,
+)
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : ce qui est peint sur chaque case ([marks], `EMPTY` sous les nombres, `WATER` sur
+ * les récifs). Perdue quand une règle est enfreinte ([violation]), gagnée quand l'eau dessine la solution.
  */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val marks: List<Mark>,
     val status: Status,
-    val loss: LossReason? = null,
+    val violation: Violation? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    fun mark(i: Int): Mark = marks[i]
 
-    val remaining: Int get() = level.queue.size - served
+    /** Cases encore vides (hors nombres). */
+    val empties: Int get() = marks.indices.count { marks[it] == Mark.EMPTY && !level.isClue(it) }
 
-    val freeSlots: Int get() = quay.count { it == null }
+    /** Cases d'eau peintes (récifs compris). */
+    val water: Int get() = marks.count { it == Mark.WATER }
 }
 
-/** Ce qui bloque un minibus. */
-sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
-    ) : Blocker
-
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
-}
-
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un toucher sur une case. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
-    data class Moved(
+    /** La case a changé : nouvel état, et la peinture d'avant. */
+    data class Marked(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val cell: Int,
+        val from: Mark,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
-    data class Blocked(
-        val busId: Int,
-        val by: Blocker,
+    /** Case fixe (un nombre ou un récif) : rien ne change, l'écran explique. */
+    data class Fixed(
+        val cell: Int,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Toucher sans objet (partie finie, hors du plateau). */
     data object Ignored : MoveResult
 }
