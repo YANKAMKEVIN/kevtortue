@@ -26,8 +26,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> GareColors.ActionDeep
-            ButtonStyle.SECONDARY -> GareColors.SandLine
+            ButtonStyle.PRIMARY -> LaguneColors.ActionDeep
+            ButtonStyle.SECONDARY -> LaguneColors.SandLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(GareColors.ActionLight, GareColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(GareColors.Paper, GareColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(LaguneColors.ActionLight, LaguneColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(LaguneColors.Paper, LaguneColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,17 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, GareColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, LaguneColors.SandLine, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, GareTheme.type.button, GareColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, LaguneTheme.type.button, LaguneColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = GareTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) GareColors.InkSoft else GareColors.Ink),
+                style = LaguneTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) LaguneColors.InkSoft else LaguneColors.Ink),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )

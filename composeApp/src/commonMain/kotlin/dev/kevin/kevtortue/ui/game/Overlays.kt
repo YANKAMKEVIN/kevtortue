@@ -15,20 +15,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevtortue.domain.model.LossReason
 import dev.kevin.kevtortue.game.GameEvent
 import dev.kevin.kevtortue.game.Overlay
 import dev.kevin.kevtortue.resources.Res
-import dev.kevin.kevtortue.resources.lost_quay_text
-import dev.kevin.kevtortue.resources.lost_quay_title
 import dev.kevin.kevtortue.resources.lost_restart
-import dev.kevin.kevtortue.resources.lost_stuck_text
-import dev.kevin.kevtortue.resources.lost_stuck_title
 import dev.kevin.kevtortue.resources.lost_undo
 import dev.kevin.kevtortue.resources.pause_home
 import dev.kevin.kevtortue.resources.pause_restart
@@ -40,9 +36,11 @@ import dev.kevin.kevtortue.ui.components.ButtonStyle
 import dev.kevin.kevtortue.ui.components.Mascot
 import dev.kevin.kevtortue.ui.components.Mood
 import dev.kevin.kevtortue.ui.components.Panel
+import dev.kevin.kevtortue.ui.text.text
+import dev.kevin.kevtortue.ui.text.title
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -51,12 +49,13 @@ import org.jetbrains.compose.resources.stringResource
 fun Scrim(
     modifier: Modifier = Modifier,
     onDismiss: (() -> Unit)? = null,
+    color: Color = LaguneColors.Scrim,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(color)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +74,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = LaguneTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = LaguneTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,8 +107,8 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Échec : court, expliqué, sans punition. Le titre nomme la règle enfreinte et le plateau, à peine
+ * voilé, montre les cases en faute ; un toucher annule le dernier coup et remet en jeu.
  */
 @Composable
 fun LostOverlay(
@@ -117,8 +116,7 @@ fun LostOverlay(
     canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
-    Scrim(Modifier.testTag("echec")) {
+    Scrim(Modifier.testTag("echec"), color = LaguneColors.ScrimLight) {
         Column(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -130,14 +128,14 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(overlay.breach.title),
+                    style = LaguneTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    stringResource(overlay.breach.text),
+                    style = LaguneTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )

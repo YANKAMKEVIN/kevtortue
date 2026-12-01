@@ -24,40 +24,50 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevtortue.domain.campaign.Lesson
-import dev.kevin.kevtortue.domain.model.Blocker
+import dev.kevin.kevtortue.domain.model.Level
 import dev.kevin.kevtortue.domain.session.Hint
-import dev.kevin.kevtortue.domain.session.HintReason
+import dev.kevin.kevtortue.domain.solver.Technique
 import dev.kevin.kevtortue.game.GameUiState
 import dev.kevin.kevtortue.resources.Res
-import dev.kevin.kevtortue.resources.blocked_bus
-import dev.kevin.kevtortue.resources.blocked_stall
 import dev.kevin.kevtortue.resources.dead_end
-import dev.kevin.kevtortue.resources.hint_board
-import dev.kevin.kevtortue.resources.hint_frees
+import dev.kevin.kevtortue.resources.hint_island_exit
+import dev.kevin.kevtortue.resources.hint_island_full
 import dev.kevin.kevtortue.resources.hint_none
-import dev.kevin.kevtortue.resources.hint_prepare
-import dev.kevin.kevtortue.resources.lesson_blocked
-import dev.kevin.kevtortue.resources.lesson_queue
-import dev.kevin.kevtortue.resources.lesson_tap
-import dev.kevin.kevtortue.resources.lesson_undo
-import dev.kevin.kevtortue.resources.quay_last
+import dev.kevin.kevtortue.resources.hint_overflow
+import dev.kevin.kevtortue.resources.hint_pool
+import dev.kevin.kevtortue.resources.hint_sand_exit
+import dev.kevin.kevtortue.resources.hint_separate
+import dev.kevin.kevtortue.resources.hint_try_land
+import dev.kevin.kevtortue.resources.hint_try_water
+import dev.kevin.kevtortue.resources.hint_unreachable
+import dev.kevin.kevtortue.resources.hint_water_exit
+import dev.kevin.kevtortue.resources.hint_wrong
+import dev.kevin.kevtortue.resources.lesson_island
+import dev.kevin.kevtortue.resources.lesson_pool
+import dev.kevin.kevtortue.resources.lesson_sand
+import dev.kevin.kevtortue.resources.lesson_water
+import dev.kevin.kevtortue.resources.touched_clue
+import dev.kevin.kevtortue.resources.touched_mystery
+import dev.kevin.kevtortue.resources.touched_reef
 import dev.kevin.kevtortue.resources.upcoming
-import dev.kevin.kevtortue.ui.components.GareIcons
+import dev.kevin.kevtortue.ui.components.LaguneIcons
+import dev.kevin.kevtortue.ui.text.because
 import dev.kevin.kevtortue.ui.text.label
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 private enum class Tone(
     val background: Color,
     val border: Color,
 ) {
-    INFO(GareColors.Paper, GareColors.SandLine),
-    ADVICE(GareColors.Paper, GareColors.Sun),
-    WARNING(GareColors.Paper, GareColors.Danger),
+    INFO(LaguneColors.Paper, LaguneColors.SandLine),
+    ADVICE(LaguneColors.Paper, LaguneColors.Sun),
+    WARNING(LaguneColors.Paper, LaguneColors.Danger),
 }
 
 private class Message(
@@ -68,7 +78,8 @@ private class Message(
 
 /**
  * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est bloqué, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté qui approche).
+ * (la case fixe qu'on vient de toucher, l'indice demandé, l'impasse, la leçon du niveau, la nouveauté
+ * qui approche).
  */
 @Composable
 fun MessageStrip(
@@ -93,9 +104,9 @@ fun MessageStrip(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = GareColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = LaguneColors.Ink, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = GareTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(message.text, style = LaguneTheme.type.bodyStrong, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -103,42 +114,63 @@ fun MessageStrip(
 
 @Composable
 private fun messageFor(state: GameUiState): Message? {
-    val blocked = state.blocked
+    val touched = state.touched
     val hint = state.hint
     val lesson = state.lesson
     val upcoming = state.upcoming
     return when {
-        blocked != null ->
-            Message(
-                stringResource(if (blocked.by is Blocker.ByBus) Res.string.blocked_bus else Res.string.blocked_stall),
-                Tone.WARNING,
-                GareIcons.Lock,
-            )
-        hint is Hint.Play -> Message(hintText(hint), Tone.ADVICE, GareIcons.Hint)
-        hint == Hint.Undo || state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, GareIcons.Undo)
-        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, GareIcons.Hint)
+        touched != null -> Message(touchedText(state.game.level, touched.cell), Tone.INFO, null)
+        hint is Hint.Step -> Message(hintText(hint), Tone.ADVICE, LaguneIcons.Hint)
+        hint is Hint.Wrong -> Message(stringResource(Res.string.hint_wrong), Tone.WARNING, LaguneIcons.Undo)
+        state.deadEnd -> Message(stringResource(Res.string.dead_end), Tone.WARNING, LaguneIcons.Undo)
+        hint == Hint.None -> Message(stringResource(Res.string.hint_none), Tone.ADVICE, LaguneIcons.Hint)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
-        state.game.freeSlots == 1 -> Message(stringResource(Res.string.quay_last), Tone.WARNING, null)
         upcoming != null ->
-            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, GareIcons.Lock)
+            Message(stringResource(Res.string.upcoming, upcoming.level, stringResource(upcoming.label)), Tone.INFO, LaguneIcons.Lock)
         else -> null
     }
 }
 
-/** L'indice dit pourquoi ce minibus : c'est ce qui apprend à jouer. */
+/** Ce qu'est la case fixe qu'on vient de toucher : un nombre, une île mystère ou un récif. */
 @Composable
-private fun hintText(hint: Hint.Play): String =
-    when (hint.reason) {
-        HintReason.BOARD_NOW -> stringResource(Res.string.hint_board, stringResource(hint.wanted.label))
-        HintReason.FREES -> stringResource(Res.string.hint_frees, stringResource(hint.wanted.label))
-        HintReason.PREPARE -> stringResource(Res.string.hint_prepare)
+private fun touchedText(
+    level: Level,
+    cell: Int,
+): String {
+    val clue = level.clues[cell]
+    return when {
+        clue == null -> stringResource(Res.string.touched_reef)
+        clue == Level.MYSTERY -> stringResource(Res.string.touched_mystery)
+        else -> pluralStringResource(Res.plurals.touched_clue, clue, clue)
     }
+}
+
+/** L'indice dit pourquoi cette case : c'est ce qui apprend à jouer. */
+@Composable
+private fun hintText(hint: Hint.Step): String {
+    val deduction = hint.deduction
+    val breach = deduction.breach
+    return when (deduction.technique) {
+        Technique.ISLAND_FULL -> stringResource(Res.string.hint_island_full)
+        Technique.SEPARATE -> stringResource(Res.string.hint_separate)
+        Technique.OVERFLOW -> stringResource(Res.string.hint_overflow)
+        Technique.POOL -> stringResource(Res.string.hint_pool)
+        Technique.UNREACHABLE -> stringResource(Res.string.hint_unreachable)
+        Technique.ISLAND_EXIT -> stringResource(Res.string.hint_island_exit)
+        Technique.WATER_EXIT -> stringResource(Res.string.hint_water_exit)
+        Technique.SAND_EXIT -> stringResource(Res.string.hint_sand_exit)
+        Technique.HYPOTHESIS -> {
+            val because = breach?.let { stringResource(it.because) }.orEmpty()
+            stringResource(if (hint.water) Res.string.hint_try_land else Res.string.hint_try_water, because)
+        }
+    }
+}
 
 private val Lesson.text: StringResource
     get() =
         when (this) {
-            Lesson.TAP -> Res.string.lesson_tap
-            Lesson.BLOCKED -> Res.string.lesson_blocked
-            Lesson.QUEUE -> Res.string.lesson_queue
-            Lesson.UNDO -> Res.string.lesson_undo
+            Lesson.WATER -> Res.string.lesson_water
+            Lesson.ISLAND -> Res.string.lesson_island
+            Lesson.POOL -> Res.string.lesson_pool
+            Lesson.SAND -> Res.string.lesson_sand
         }

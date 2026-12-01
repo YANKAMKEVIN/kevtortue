@@ -14,8 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevtortue.domain.model.Dest
-import dev.kevin.kevtortue.ui.theme.colors
+import dev.kevin.kevtortue.ui.theme.LaguneColors
 import kotlin.random.Random
 
 private class Piece(
@@ -42,7 +41,7 @@ fun Confetti(modifier: Modifier = Modifier) {
                     sway = random.nextFloat() * 2f - 1f,
                     spin = random.nextFloat() * MAX_SPIN,
                     size = MIN_SIZE + random.nextFloat() * (1f - MIN_SIZE),
-                    color = Dest.entries[it % Dest.entries.size].colors.main,
+                    color = LaguneColors.Festive[it % LaguneColors.Festive.size],
                 )
             }
         }

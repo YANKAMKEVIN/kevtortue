@@ -30,8 +30,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 
 /** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
@@ -43,7 +43,7 @@ fun ScreenBackground(
     Box(
         modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(GareColors.Sand, GareColors.SandDeep)))
+            .background(Brush.verticalGradient(listOf(LaguneColors.Sand, LaguneColors.SandDeep)))
             .safeDrawingPadding(),
         content = content,
     )
@@ -58,8 +58,8 @@ fun Panel(
     Column(
         modifier
             .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(GareColors.Paper)
-            .border(Dimens.border, GareColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
+            .background(LaguneColors.Paper)
+            .border(Dimens.border, LaguneColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
             .padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
@@ -78,8 +78,8 @@ fun MenuScaffold(
     ScreenBackground(Modifier.testTag(tag)) {
         Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
             Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
-                RoundIconButton(GareIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = GareTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+                RoundIconButton(LaguneIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
+                Text(title, style = LaguneTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
             }
             Column(
                 Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
@@ -101,16 +101,16 @@ fun StarRow(
     Row(modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         repeat(of) { i ->
             Icon(
-                GareIcons.Star,
+                LaguneIcons.Star,
                 contentDescription = null,
-                tint = if (i < count) GareColors.Sun else GareColors.InkFaint,
+                tint = if (i < count) LaguneColors.Sun else LaguneColors.InkFaint,
                 modifier = Modifier.size(size),
             )
         }
     }
 }
 
-/** Jauge de progression en pilule (vers le prochain coffre). */
+/** Jauge de progression en pilule (vers le prochain nid). */
 @Composable
 fun ProgressPill(
     fraction: Float,
@@ -120,14 +120,14 @@ fun ProgressPill(
         modifier
             .height(Dimens.progressBar)
             .clip(CircleShape)
-            .background(GareColors.SandLine),
+            .background(LaguneColors.SandLine),
     ) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
                 .height(Dimens.progressBar)
                 .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(GareColors.Sun, GareColors.SunDeep))),
+                .background(Brush.horizontalGradient(listOf(LaguneColors.Sun, LaguneColors.SunDeep))),
         )
     }
 }

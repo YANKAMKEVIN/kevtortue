@@ -37,31 +37,41 @@ import dev.kevin.kevtortue.resources.game_level
 import dev.kevin.kevtortue.resources.game_pause
 import dev.kevin.kevtortue.resources.game_remaining
 import dev.kevin.kevtortue.resources.game_remaining_short
+import dev.kevin.kevtortue.resources.game_remaining_unknown
 import dev.kevin.kevtortue.resources.tool_hint
 import dev.kevin.kevtortue.resources.tool_restart
 import dev.kevin.kevtortue.resources.tool_undo
-import dev.kevin.kevtortue.ui.components.GareIcons
+import dev.kevin.kevtortue.ui.components.LaguneIcons
 import dev.kevin.kevtortue.ui.components.RoundIconButton
 import dev.kevin.kevtortue.ui.components.pulse
 import dev.kevin.kevtortue.ui.text.stageName
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/**
+ * Barre du haut : pause à gauche, niveau au centre, et à droite les cases d'eau qui restent à peindre
+ * (« ? » quand une île mystère cache la taille de la lagune).
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+    val total = state.game.level.waterCount
+    val remaining = total?.let { (it - state.game.water).coerceAtLeast(0) }
+    val remainingLabel =
+        if (remaining == null) {
+            stringResource(Res.string.game_remaining_unknown)
+        } else {
+            pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
+        }
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            LaguneIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
@@ -71,7 +81,7 @@ fun GameTopBar(
                 is GameMode.Route -> {
                     Text(
                         stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
+                        style = LaguneTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(
@@ -82,13 +92,13 @@ fun GameTopBar(
                         } else {
                             stringResource(stageName(Campaign.stage(mode.number)))
                         },
-                        style = GareTheme.type.label,
+                        style = LaguneTheme.type.label,
                     )
                 }
                 is GameMode.Daily ->
                     Text(
                         stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
+                        style = LaguneTheme.type.heading,
                         modifier = Modifier.semantics { heading() },
                     )
             }
@@ -97,13 +107,13 @@ fun GameTopBar(
             Modifier
                 .align(Alignment.CenterEnd)
                 .clip(CircleShape)
-                .background(GareColors.Paper)
+                .background(LaguneColors.Paper)
                 .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
                 .clearAndSetSemantics { contentDescription = remainingLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            Text(remaining?.toString() ?: "?", style = LaguneTheme.type.number, modifier = Modifier.testTag("eau-restante"))
+            Text(stringResource(Res.string.game_remaining_short), style = LaguneTheme.type.caption)
         }
     }
 }
@@ -121,14 +131,14 @@ fun GameToolBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Tool(
-            GareIcons.Undo,
+            LaguneIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.deadEnd && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        Tool(LaguneIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+        Tool(LaguneIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
@@ -156,7 +166,7 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
+            background = if (urgent) LaguneColors.Sun else LaguneColors.Paper,
             modifier =
                 Modifier.testTag(tag).graphicsLayer {
                     scaleX = 1f + beat * URGENT_GROW
@@ -165,7 +175,7 @@ private fun Tool(
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = LaguneTheme.type.label.copy(color = if (enabled) LaguneColors.Ink else LaguneColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }

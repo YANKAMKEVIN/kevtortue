@@ -49,9 +49,10 @@ import dev.kevin.kevtortue.resources.win_praise_1
 import dev.kevin.kevtortue.resources.win_praise_2
 import dev.kevin.kevtortue.resources.win_praise_3
 import dev.kevin.kevtortue.resources.win_unlock
+import dev.kevin.kevtortue.resources.win_water
 import dev.kevin.kevtortue.ui.components.AppButton
 import dev.kevin.kevtortue.ui.components.ButtonStyle
-import dev.kevin.kevtortue.ui.components.GareIcons
+import dev.kevin.kevtortue.ui.components.LaguneIcons
 import dev.kevin.kevtortue.ui.components.LocalAnimated
 import dev.kevin.kevtortue.ui.components.MAX_STARS
 import dev.kevin.kevtortue.ui.components.Mascot
@@ -63,15 +64,15 @@ import dev.kevin.kevtortue.ui.text.label
 import dev.kevin.kevtortue.ui.text.stageName
 import dev.kevin.kevtortue.ui.text.victoryTitle
 import dev.kevin.kevtortue.ui.theme.Dimens
-import dev.kevin.kevtortue.ui.theme.GareColors
-import dev.kevin.kevtortue.ui.theme.GareTheme
+import dev.kevin.kevtortue.ui.theme.LaguneColors
+import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Zémi,
+ * Victoire. Le bouton « niveau suivant » est là tout de suite, sous le pouce : la fête (titre, Kémi,
  * étoiles qui tombent une à une, confettis) se joue autour sans jamais faire attendre.
  */
 @Composable
@@ -111,10 +112,10 @@ fun WinOverlay(
             ) {
                 OutlinedText(
                     stringResource(victoryTitle(overlay.title)),
-                    GareTheme.type.display,
-                    GareColors.Ink,
+                    LaguneTheme.type.display,
+                    LaguneColors.Ink,
                     Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(GareColors.White, GareColors.Sun)),
+                    fill = Brush.verticalGradient(listOf(LaguneColors.White, LaguneColors.Sun)),
                     outlineWidth = Dimens.titleOutline,
                 )
                 Mascot(Mood.CHEER, Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
@@ -167,9 +168,9 @@ private fun Stars(
                 }
             }
             Icon(
-                GareIcons.Star,
+                LaguneIcons.Star,
                 contentDescription = null,
-                tint = if (lit) GareColors.Sun else GareColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) LaguneColors.Sun else LaguneColors.White.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -193,15 +194,23 @@ private fun Rewards(overlay: Overlay.Won) {
                 else -> Res.string.win_praise_1
             },
         ),
-        style = GareTheme.type.bodyStrong,
+        style = LaguneTheme.type.bodyStrong,
         textAlign = TextAlign.Center,
         modifier = Modifier.fillMaxWidth(),
     )
+    if (overlay.water > 0) {
+        Text(
+            pluralStringResource(Res.plurals.win_water, overlay.water, overlay.water),
+            style = LaguneTheme.type.body,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
     when {
         overlay.chest >= 0 ->
             Text(
                 stringResource(Res.string.win_chest_open, stringResource(stageName(overlay.chest))),
-                style = GareTheme.type.body,
+                style = LaguneTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().testTag("coffre"),
             )
@@ -209,7 +218,7 @@ private fun Rewards(overlay: Overlay.Won) {
             ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
             Text(
                 pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
-                style = GareTheme.type.label,
+                style = LaguneTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -218,7 +227,7 @@ private fun Rewards(overlay: Overlay.Won) {
     overlay.unlocks?.let {
         Text(
             stringResource(Res.string.win_unlock, stringResource(it.label)),
-            style = GareTheme.type.body,
+            style = LaguneTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -226,7 +235,7 @@ private fun Rewards(overlay: Overlay.Won) {
     if (overlay.streak > 0) {
         Text(
             pluralStringResource(Res.plurals.streak, overlay.streak, overlay.streak),
-            style = GareTheme.type.body,
+            style = LaguneTheme.type.body,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -234,7 +243,7 @@ private fun Rewards(overlay: Overlay.Won) {
 }
 
 private const val STAGGER_MS = 300L
-private const val BUTTON_AT = 0.72f
+private const val BUTTON_AT = 0.73f
 private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
