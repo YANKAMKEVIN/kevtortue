@@ -20,6 +20,9 @@ import dev.kevin.kevtortue.domain.model.MoveResult
 import dev.kevin.kevtortue.domain.model.Status
 import dev.kevin.kevtortue.domain.rules.Rules
 import dev.kevin.kevtortue.domain.session.Hints
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
+import dev.kevin.kit.ui.AndroidStore
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,6 +53,8 @@ class GameJourneyTest {
             .edit()
             .clear()
             .commit()
+        // La CI tourne en anglais : on fixe le français, langue des textes vérifiés.
+        LanguagePreference(AndroidStore(context, "kevtortue")).select(AppLanguage.FRENCH)
         launchedAt = SystemClock.elapsedRealtime()
         scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_FAST, true))
     }
