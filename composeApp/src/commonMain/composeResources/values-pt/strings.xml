@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Voltar</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_daily_locked">Maré do dia a partir do nível %1$d</string>
+    <string name="home_daily_done">Maré do dia concluída</string>
+    <string name="home_daily_pitch">Uma laguna por dia, a mesma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Ninho em %1$d nível</item>
+        <item quantity="other">Ninho em %1$d níveis</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d dia seguido</item>
+        <item quantity="other">%1$d dias seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Laguna Ébrié</string>
+    <string name="stage_1">Delta do Saloum</string>
+    <string name="stage_2">Lago Nokoué</string>
+    <string name="stage_3">Baía de Loango</string>
+    <string name="stage_4">Ilha de Poilão</string>
+    <string name="stage_5">Arquipélago dos Bijagós</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nível %1$d</string>
+    <string name="game_daily">Maré do dia</string>
+    <string name="game_hard">Nível difícil</string>
+    <string name="game_beyond">Mar aberto</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_remaining_short">água</string>
+    <string name="game_remaining_unknown">Água a pintar: tamanho desconhecido</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d casa de água a pintar</item>
+        <item quantity="other">%1$d casas de água a pintar</item>
+    </plurals>
+    <string name="tool_undo">Desfazer</string>
+    <string name="tool_hint">Dica</string>
+    <string name="tool_restart">Jogar de novo</string>
+    <string name="board_label">Laguna de %1$d por %2$d casas</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Linha %1$d, coluna %2$d: %3$s</string>
+    <string name="cell_empty">vazia</string>
+    <string name="cell_water">água</string>
+    <string name="cell_sand">areia certa</string>
+    <plurals name="cell_clue">
+        <item quantity="one">ilha de %1$d casa</item>
+        <item quantity="other">ilha de %1$d casas</item>
+    </plurals>
+    <string name="cell_mystery">ilha misteriosa</string>
+    <string name="cell_reef">recife, sempre água</string>
+    <string name="cell_fault">, errada</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">Toque numa casa: ela vira água. Cerque o 1 de água.</string>
+    <string name="lesson_island">Cada número é uma ilha desse tamanho. Todo o resto é água.</string>
+    <string name="lesson_pool">Nunca um quadrado de água 2×2: a água fica toda num só bloco.</string>
+    <string name="lesson_sand">Toque duas vezes: areia certa, um pedaço de ilha. Três vezes: a casa se apaga.</string>
+    <plurals name="touched_clue">
+        <item quantity="one">Aqui cresce uma ilha de %1$d casa: o número dela não sai do lugar.</item>
+        <item quantity="other">Aqui cresce uma ilha de %1$d casas: o número dela não sai do lugar.</item>
+    </plurals>
+    <string name="touched_mystery">Ilha misteriosa: o tamanho dela, é você quem descobre.</string>
+    <string name="touched_reef">Um recife: é sempre água.</string>
+    <string name="hint_island_full">Esta ilha já tem o seu tamanho: a casa que pisca é água.</string>
+    <string name="hint_separate">Esta casa tocaria duas ilhas: é água.</string>
+    <string name="hint_overflow">Aqui uma ilha ficaria grande demais: é água.</string>
+    <string name="hint_pool">Três casas de água em quadrado: a quarta é ilha.</string>
+    <string name="hint_unreachable">Nenhuma ilha tem espaço para chegar até aqui: é água.</string>
+    <string name="hint_island_exit">Esta ilha precisa crescer e só tem uma saída: é ilha.</string>
+    <string name="hint_water_exit">Esta água precisa se juntar ao resto e só tem uma saída: é água.</string>
+    <string name="hint_sand_exit">Esta areia precisa chegar a um número e só tem uma saída: é ilha.</string>
+    <string name="hint_try_land">Se fosse ilha, %1$s. Então é água.</string>
+    <string name="hint_try_water">Se fosse água, %1$s. Então é ilha.</string>
+    <string name="hint_wrong">A casa que pisca está pintada errado: corrija-a.</string>
+    <string name="hint_none">Nada a sugerir aqui: sua vez.</string>
+    <string name="dead_end">A laguna está cheia, mas uma casa não bate. Desfaça um lance!</string>
+    <string name="upcoming">Nível %1$d: %2$s</string>
+    <string name="feature_big_islands">as ilhas grandes</string>
+    <string name="feature_reefs">os recifes, sempre na água</string>
+    <string name="feature_mystery">as ilhas misteriosas</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">se formaria um quadrado de água</string>
+    <string name="because_cut">a água ficaria cortada</string>
+    <string name="because_big">uma ilha ficaria grande demais</string>
+    <string name="because_small">uma ilha ficaria pequena demais</string>
+    <string name="because_two">uma ilha teria dois números</string>
+    <string name="because_none">uma ilha ficaria sem número</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Sua partida está guardada, casa por casa.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Recomeçar</string>
+    <string name="pause_home">Início</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Laguna desenhada!</string>
+    <string name="win_title_1">Todas as ilhas!</string>
+    <string name="win_title_2">Mar de almirante!</string>
+    <string name="win_title_3">Bela maré!</string>
+    <string name="win_title_4">Rumo firme!</string>
+    <string name="win_title_5">Terra à vista!</string>
+    <string name="win_title_6">Águas claras!</string>
+    <string name="win_title_7">Bravo, capitão!</string>
+    <string name="win_praise_3">Sem ajuda e sem voltar atrás: perfeito.</string>
+    <string name="win_praise_2">Sem nenhuma dica: muito bem.</string>
+    <string name="win_praise_1">Laguna desenhada, com uma ajudinha.</string>
+    <plurals name="win_water">
+        <item quantity="one">%1$d casa de água num só bloco, nem uma a mais.</item>
+        <item quantity="other">%1$d casas de água num só bloco, nem uma a mais.</item>
+    </plurals>
+    <string name="win_chest_open">O ninho eclodiu! A tartaruga de «%1$s» entra no seu caderno.</string>
+    <string name="win_unlock">No próximo nível: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">Quadrado de água!</string>
+    <string name="lost_pool_text">Quatro casas de água em quadrado não pode: uma delas é ilha.</string>
+    <string name="lost_cut_title">Água cortada!</string>
+    <string name="lost_cut_text">Toda a água precisa ficar num só bloco. Aqui, uma poça ficou separada do resto.</string>
+    <string name="lost_big_title">Ilha grande demais!</string>
+    <string name="lost_big_text">Esta ilha tem mais casas do que o seu número.</string>
+    <string name="lost_small_title">Ilha pequena demais!</string>
+    <string name="lost_small_text">A água fecha esta ilha antes que ela alcance o seu número.</string>
+    <string name="lost_two_title">Dois números, uma ilha!</string>
+    <string name="lost_two_text">Cada ilha tem um só número: separe-os com água.</string>
+    <string name="lost_none_title">Ilha sem número!</string>
+    <string name="lost_none_text">Esta areia ficou cercada sem número: cada ilha tem um.</string>
+    <string name="lost_undo">Desfazer o último lance</string>
+    <string name="lost_restart">Recomeçar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efeitos sonoros</string>
+    <string name="settings_haptics">Vibração</string>
+    <string name="how_title">Como jogar</string>
+    <string name="how_1">Cada número é a semente de uma ilha desse tamanho. Cada ilha tem um só número.</string>
+    <string name="how_2">Toque numa casa: água. De novo: areia certa, um pedaço de ilha. De novo: a casa se apaga.</string>
+    <string name="how_3">Toda a água fica num só bloco, sem nunca formar um quadrado de água 2×2.</string>
+    <string name="how_4">Desfazer, as dicas e recomeçar são grátis e sem limite.</string>
+    <string name="settings_fair">Aqui não há anúncios obrigatórios, vidas, espera nem conta. Tudo funciona offline.</string>
+    <string name="settings_reset">Apagar meu progresso</string>
+    <string name="settings_reset_confirm">Toque de novo para apagar tudo</string>
+    <string name="settings_version">Versão %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Caderno da laguna</string>
+    <string name="album_progress">%1$d / %2$d níveis</string>
+    <string name="album_locked">Abre no nível %1$d</string>
+    <string name="album_stamp_done">Tartaruga nascida</string>
+    <string name="album_stamp_todo">Ninho a eclodir</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">melhor sequência: %1$d dia</item>
+        <item quantity="other">melhor sequência: %1$d dias</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">E %1$d nível vencido em mar aberto.</item>
+        <item quantity="other">E %1$d níveis vencidos em mar aberto.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma do telefone</string>
+</resources>

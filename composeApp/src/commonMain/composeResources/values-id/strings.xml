@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Pasang harian mulai level %1$d</string>
+    <string name="home_daily_done">Pasang harian selesai</string>
+    <string name="home_daily_pitch">Satu laguna sehari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Sarang dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Laguna Ébrié</string>
+    <string name="stage_1">Delta Saloum</string>
+    <string name="stage_2">Danau Nokoué</string>
+    <string name="stage_3">Teluk Loango</string>
+    <string name="stage_4">Pulau Poilão</string>
+    <string name="stage_5">Kepulauan Bijagós</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Pasang harian</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Laut lepas</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_remaining_short">air</string>
+    <string name="game_remaining_unknown">Air yang perlu diwarnai: ukuran tak diketahui</string>
+    <plurals name="game_remaining">
+        <item quantity="other">%1$d kotak air lagi untuk diwarnai</item>
+    </plurals>
+    <string name="tool_undo">Batalkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Ulangi</string>
+    <string name="board_label">Laguna %1$d kali %2$d kotak</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Baris %1$d, kolom %2$d: %3$s</string>
+    <string name="cell_empty">kosong</string>
+    <string name="cell_water">air</string>
+    <string name="cell_sand">pasir pasti</string>
+    <plurals name="cell_clue">
+        <item quantity="other">pulau %1$d kotak</item>
+    </plurals>
+    <string name="cell_mystery">pulau misteri</string>
+    <string name="cell_reef">karang, selalu air</string>
+    <string name="cell_fault">, salah</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">Sentuh satu kotak: ia jadi air. Kelilingi angka 1 dengan air.</string>
+    <string name="lesson_island">Tiap angka adalah pulau seukuran itu. Sisanya air.</string>
+    <string name="lesson_pool">Tak boleh ada kotak air 2×2: semua air menyatu.</string>
+    <string name="lesson_sand">Sentuh dua kali: pasir pasti, bagian pulau. Tiga kali: kotaknya terhapus.</string>
+    <plurals name="touched_clue">
+        <item quantity="other">Pulau %1$d kotak tumbuh di sini: angkanya tidak berpindah.</item>
+    </plurals>
+    <string name="touched_mystery">Pulau misteri: ukurannya kamu yang cari.</string>
+    <string name="touched_reef">Karang: selalu air.</string>
+    <string name="hint_island_full">Pulau ini sudah cukup besar: kotak yang berkedip adalah air.</string>
+    <string name="hint_separate">Kotak ini akan menyentuh dua pulau: ini air.</string>
+    <string name="hint_overflow">Di sini sebuah pulau akan jadi terlalu besar: ini air.</string>
+    <string name="hint_pool">Tiga kotak air membentuk persegi: yang keempat pulau.</string>
+    <string name="hint_unreachable">Tak ada pulau yang cukup ruang untuk sampai ke sini: ini air.</string>
+    <string name="hint_island_exit">Pulau ini harus tumbuh dan hanya punya satu jalan keluar: ini pulau.</string>
+    <string name="hint_water_exit">Air ini harus menyatu dengan sisanya dan hanya punya satu jalan keluar: ini air.</string>
+    <string name="hint_sand_exit">Pasir ini harus mencapai sebuah angka dan hanya punya satu jalan keluar: ini pulau.</string>
+    <string name="hint_try_land">Kalau ini pulau, %1$s. Jadi ini air.</string>
+    <string name="hint_try_water">Kalau ini air, %1$s. Jadi ini pulau.</string>
+    <string name="hint_wrong">Kotak yang berkedip salah warna: perbaiki.</string>
+    <string name="hint_none">Tak ada saran di sini: giliranmu.</string>
+    <string name="dead_end">Laguna sudah penuh, tapi ada satu kotak yang salah. Batalkan satu langkah!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_islands">pulau besar</string>
+    <string name="feature_reefs">karang, selalu di air</string>
+    <string name="feature_mystery">pulau misteri</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">akan terbentuk persegi air</string>
+    <string name="because_cut">airnya akan terputus</string>
+    <string name="because_big">sebuah pulau akan terlalu besar</string>
+    <string name="because_small">sebuah pulau akan tetap terlalu kecil</string>
+    <string name="because_two">sebuah pulau akan punya dua angka</string>
+    <string name="because_none">sebuah pulau tak akan punya angka</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, kotak demi kotak.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai lagi</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Laguna tergambar!</string>
+    <string name="win_title_1">Semua pulau!</string>
+    <string name="win_title_2">Laut tenang!</string>
+    <string name="win_title_3">Pasang yang indah!</string>
+    <string name="win_title_4">Haluan terjaga!</string>
+    <string name="win_title_5">Daratan terlihat!</string>
+    <string name="win_title_6">Air jernih!</string>
+    <string name="win_title_7">Hebat, kapten!</string>
+    <string name="win_praise_3">Tanpa bantuan dan tanpa mundur: sempurna.</string>
+    <string name="win_praise_2">Tanpa satu petunjuk pun: hebat.</string>
+    <string name="win_praise_1">Laguna tergambar, dengan sedikit bantuan.</string>
+    <plurals name="win_water">
+        <item quantity="other">%1$d kotak air menyatu, tak satu pun berlebih.</item>
+    </plurals>
+    <string name="win_chest_open">Sarangnya menetas! Penyu dari “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">Persegi air!</string>
+    <string name="lost_pool_text">Empat kotak air membentuk persegi itu dilarang: salah satunya pulau.</string>
+    <string name="lost_cut_title">Air terputus!</string>
+    <string name="lost_cut_text">Semua air harus menyatu. Di sini ada genangan yang terpisah dari sisanya.</string>
+    <string name="lost_big_title">Pulau terlalu besar!</string>
+    <string name="lost_big_text">Pulau ini punya lebih banyak kotak daripada angkanya.</string>
+    <string name="lost_small_title">Pulau terlalu kecil!</string>
+    <string name="lost_small_text">Air mengurung pulau ini sebelum mencapai angkanya.</string>
+    <string name="lost_two_title">Dua angka, satu pulau!</string>
+    <string name="lost_two_text">Tiap pulau hanya berisi satu angka: pisahkan dengan air.</string>
+    <string name="lost_none_title">Pulau tanpa angka!</string>
+    <string name="lost_none_text">Pasir ini terkurung tanpa angka: tiap pulau punya satu.</string>
+    <string name="lost_undo">Batalkan langkah terakhir</string>
+    <string name="lost_restart">Mulai lagi</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Tiap angka adalah benih pulau seukuran itu. Tiap pulau hanya berisi satu angka.</string>
+    <string name="how_2">Sentuh kotak: air. Lagi: pasir pasti, bagian pulau. Lagi: kotaknya terhapus.</string>
+    <string name="how_3">Semua air menyatu, dan tak pernah membentuk persegi air 2×2.</string>
+    <string name="how_4">Batalkan, petunjuk, dan mulai lagi gratis tanpa batas.</string>
+    <string name="settings_fair">Di sini tak ada iklan paksa, nyawa, waktu tunggu, atau akun. Semua bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus kemajuanku</string>
+    <string name="settings_reset_confirm">Sentuh sekali lagi untuk menghapus semua</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Buku catatan laguna</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Penyu menetas</string>
+    <string name="album_stamp_todo">Sarang belum menetas</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di laut lepas.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

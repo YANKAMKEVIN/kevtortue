@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">আজকের জোয়ার লেভেল %1$d থেকে</string>
+    <string name="home_daily_done">আজকের জোয়ার সম্পূর্ণ</string>
+    <string name="home_daily_pitch">রোজ একটি উপহ্রদ, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d লেভেল পরে বাসা</item>
+        <item quantity="other">%1$d লেভেল পরে বাসা</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">এব্রিয়ে উপহ্রদ</string>
+    <string name="stage_1">সালুম বদ্বীপ</string>
+    <string name="stage_2">নোকুয়ে হ্রদ</string>
+    <string name="stage_3">লোয়াঙ্গো উপসাগর</string>
+    <string name="stage_4">পোইলাও দ্বীপ</string>
+    <string name="stage_5">বিজাগোস দ্বীপপুঞ্জ</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের জোয়ার</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">খোলা সাগর</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_remaining_short">জল</string>
+    <string name="game_remaining_unknown">রং করার জল: সংখ্যা অজানা</string>
+    <plurals name="game_remaining">
+        <item quantity="one">জলের %1$dটি ঘর রং করা বাকি</item>
+        <item quantity="other">জলের %1$dটি ঘর রং করা বাকি</item>
+    </plurals>
+    <string name="tool_undo">ফিরিয়ে নিন</string>
+    <string name="tool_hint">ইঙ্গিত</string>
+    <string name="tool_restart">আবার খেলুন</string>
+    <string name="board_label">%1$d × %2$d ঘরের উপহ্রদ</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">সারি %1$d, কলাম %2$d: %3$s</string>
+    <string name="cell_empty">খালি</string>
+    <string name="cell_water">জল</string>
+    <string name="cell_sand">নিশ্চিত বালি</string>
+    <plurals name="cell_clue">
+        <item quantity="one">%1$d ঘরের দ্বীপ</item>
+        <item quantity="other">%1$d ঘরের দ্বীপ</item>
+    </plurals>
+    <string name="cell_mystery">রহস্য দ্বীপ</string>
+    <string name="cell_reef">প্রবাল, সবসময় জল</string>
+    <string name="cell_fault">, ভুল</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">একটি ঘর ছুঁয়ে দিন: সেটি জল হয়ে যায়। 1-কে জল দিয়ে ঘিরে দিন।</string>
+    <string name="lesson_island">প্রতিটি সংখ্যা সেই মাপের একটি দ্বীপ। বাকি সব জল।</string>
+    <string name="lesson_pool">কখনো 2×2 জলের বর্গ নয়: সব জল একসঙ্গে জোড়া থাকে।</string>
+    <string name="lesson_sand">দুবার ছুঁয়ে দিন: নিশ্চিত বালি, দ্বীপের অংশ। তিনবার: ঘরটি মুছে যায়।</string>
+    <plurals name="touched_clue">
+        <item quantity="one">এখানে %1$d ঘরের একটি দ্বীপ গজায়: এর সংখ্যা সরে না।</item>
+        <item quantity="other">এখানে %1$d ঘরের একটি দ্বীপ গজায়: এর সংখ্যা সরে না।</item>
+    </plurals>
+    <string name="touched_mystery">রহস্য দ্বীপ: এর মাপ আপনাকেই খুঁজে বের করতে হবে।</string>
+    <string name="touched_reef">একটি প্রবাল: এটি সবসময় জল।</string>
+    <string name="hint_island_full">এই দ্বীপ তার মাপে পৌঁছে গেছে: জ্বলজ্বলে ঘরটি জল।</string>
+    <string name="hint_separate">এই ঘর দুটি দ্বীপকে ছুঁয়ে ফেলত: এটি জল।</string>
+    <string name="hint_overflow">এখানে একটি দ্বীপ খুব বড় হয়ে যেত: এটি জল।</string>
+    <string name="hint_pool">তিনটি জলের ঘর বর্গের মতো: চতুর্থটি দ্বীপ।</string>
+    <string name="hint_unreachable">কোনো দ্বীপেরই এখানে পৌঁছানোর জায়গা নেই: এটি জল।</string>
+    <string name="hint_island_exit">এই দ্বীপকে বাড়তে হবে, আর পথ একটাই: এটি দ্বীপ।</string>
+    <string name="hint_water_exit">এই জলকে বাকি জলের সঙ্গে মিলতে হবে, আর পথ একটাই: এটি জল।</string>
+    <string name="hint_sand_exit">এই বালিকে একটি সংখ্যায় পৌঁছাতে হবে, আর পথ একটাই: এটি দ্বীপ।</string>
+    <string name="hint_try_land">এটি দ্বীপ হলে %1$s। তাই এটি জল।</string>
+    <string name="hint_try_water">এটি জল হলে %1$s। তাই এটি দ্বীপ।</string>
+    <string name="hint_wrong">জ্বলজ্বলে ঘরটি ভুল রং করা: ঠিক করে নিন।</string>
+    <string name="hint_none">এখানে বলার মতো কিছু নেই: আপনার পালা।</string>
+    <string name="dead_end">উপহ্রদ ভরে গেছে, কিন্তু একটি ঘর ঠিক নেই। একটা চাল ফিরিয়ে নিন!</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_big_islands">বড় দ্বীপ</string>
+    <string name="feature_reefs">প্রবাল, সবসময় জলে</string>
+    <string name="feature_mystery">রহস্য দ্বীপ</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">জলের একটি বর্গ তৈরি হতো</string>
+    <string name="because_cut">জল বিচ্ছিন্ন হয়ে যেত</string>
+    <string name="because_big">একটি দ্বীপ খুব বড় হয়ে যেত</string>
+    <string name="because_small">একটি দ্বীপ খুব ছোট থেকে যেত</string>
+    <string name="because_two">একটি দ্বীপে দুটি সংখ্যা থাকত</string>
+    <string name="because_none">একটি দ্বীপে কোনো সংখ্যা থাকত না</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার খেলা প্রতিটি ঘর ধরে সংরক্ষিত আছে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">হোম</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">উপহ্রদ আঁকা হলো!</string>
+    <string name="win_title_1">সব দ্বীপ!</string>
+    <string name="win_title_2">শান্ত সাগর!</string>
+    <string name="win_title_3">দারুণ জোয়ার!</string>
+    <string name="win_title_4">হাল ঠিক আছে!</string>
+    <string name="win_title_5">ডাঙা দেখা যায়!</string>
+    <string name="win_title_6">স্বচ্ছ জল!</string>
+    <string name="win_title_7">সাবাশ, ক্যাপ্টেন!</string>
+    <string name="win_praise_3">কোনো সাহায্য নেই, ফিরিয়ে নেওয়াও নেই: নিখুঁত।</string>
+    <string name="win_praise_2">একটিও ইঙ্গিত ছাড়া: দারুণ খেলেছেন।</string>
+    <string name="win_praise_1">উপহ্রদ আঁকা হলো, একটু সাহায্য নিয়ে।</string>
+    <plurals name="win_water">
+        <item quantity="one">জলের %1$dটি ঘর একসঙ্গে জোড়া, একটিও বেশি নয়।</item>
+        <item quantity="other">জলের %1$dটি ঘর একসঙ্গে জোড়া, একটিও বেশি নয়।</item>
+    </plurals>
+    <string name="win_chest_open">বাসা ফুটেছে! “%1$s”-এর কচ্ছপ আপনার খাতায় যোগ হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">জলের বর্গ!</string>
+    <string name="lost_pool_text">চারটি জলের ঘর দিয়ে বর্গ বানানো নিষেধ: এর একটি দ্বীপ।</string>
+    <string name="lost_cut_title">জল বিচ্ছিন্ন!</string>
+    <string name="lost_cut_text">সব জল একসঙ্গে জোড়া থাকতে হবে। এখানে একটি ডোবা বাকিটা থেকে আলাদা হয়ে গেছে।</string>
+    <string name="lost_big_title">দ্বীপ খুব বড়!</string>
+    <string name="lost_big_text">এই দ্বীপে তার সংখ্যার চেয়ে বেশি ঘর আছে।</string>
+    <string name="lost_small_title">দ্বীপ খুব ছোট!</string>
+    <string name="lost_small_text">এই দ্বীপ তার সংখ্যায় পৌঁছানোর আগেই জল একে ঘিরে ফেলেছে।</string>
+    <string name="lost_two_title">দুটি সংখ্যা, একটি দ্বীপ!</string>
+    <string name="lost_two_text">প্রতিটি দ্বীপে একটিই সংখ্যা থাকে: জল দিয়ে সেগুলো আলাদা করুন।</string>
+    <string name="lost_none_title">সংখ্যাহীন দ্বীপ!</string>
+    <string name="lost_none_text">এই বালি সংখ্যা ছাড়াই ঘেরা পড়েছে: প্রতিটি দ্বীপে একটি সংখ্যা থাকে।</string>
+    <string name="lost_undo">শেষ চালটি ফিরিয়ে নিন</string>
+    <string name="lost_restart">নতুন করে শুরু</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">প্রতিটি সংখ্যা সেই মাপের একটি দ্বীপের বীজ। প্রতিটি দ্বীপে একটিই সংখ্যা থাকে।</string>
+    <string name="how_2">একটি ঘর ছুঁয়ে দিন: জল। আবার: নিশ্চিত বালি, দ্বীপের অংশ। আবার: ঘরটি মুছে যায়।</string>
+    <string name="how_3">সব জল একসঙ্গে জোড়া থাকে, আর কখনো 2×2 জলের বর্গ তৈরি করে না।</string>
+    <string name="how_4">ফিরিয়ে নেওয়া, ইঙ্গিত আর নতুন করে শুরু বিনামূল্যে, যতবার খুশি।</string>
+    <string name="settings_fair">এখানে জোর করে বিজ্ঞাপন নেই, প্রাণ নেই, অপেক্ষা নেই, অ্যাকাউন্টও নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">উপহ্রদের খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">কচ্ছপ ফুটেছে</string>
+    <string name="album_stamp_todo">বাসা ফোটা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা টানা খেলা: %1$d দিন</item>
+        <item quantity="other">সেরা টানা খেলা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর খোলা সাগরে %1$dটি লেভেল জেতা।</item>
+        <item quantity="other">আর খোলা সাগরে %1$dটি লেভেল জেতা।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

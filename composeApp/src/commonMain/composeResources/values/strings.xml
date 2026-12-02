@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Lagune\nde la tortue</string>
+    <string name="app_title" translatable="false">Lagune\nde la tortue</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -168,4 +168,6 @@
         <item quantity="one">Et %1$d niveau gagné au large.</item>
         <item quantity="other">Et %1$d niveaux gagnés au large.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

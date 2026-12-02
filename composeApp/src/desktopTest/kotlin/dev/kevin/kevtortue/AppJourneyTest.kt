@@ -34,6 +34,8 @@ import dev.kevin.kevtortue.domain.session.Hints
 import dev.kevin.kevtortue.domain.usecase.TodayUseCase
 import dev.kevin.kevtortue.presentation.AppConfig
 import dev.kevin.kevtortue.presentation.home.HomeViewModel
+import dev.kevin.kit.i18n.AppLanguage
+import dev.kevin.kit.i18n.LanguagePreference
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -62,10 +64,12 @@ class AppJourneyTest {
     @BeforeTest
     fun start() {
         stopKoin()
+        // La CI tourne en anglais : on fixe le français, langue des textes vérifiés.
+        val store = MemoryStore().also { LanguagePreference(it).select(AppLanguage.FRENCH) }
         startKoin {
             modules(
                 appModules(
-                    PlatformServices(MemoryStore(), NoHaptics, NoSounds, edgeSwipeBack = false),
+                    PlatformServices(store, NoHaptics, NoSounds, edgeSwipeBack = false),
                     AppConfig(fast = true, version = "test"),
                 ),
             )

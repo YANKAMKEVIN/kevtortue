@@ -34,8 +34,10 @@ import dev.kevin.kevtortue.resources.how_2
 import dev.kevin.kevtortue.resources.how_3
 import dev.kevin.kevtortue.resources.how_4
 import dev.kevin.kevtortue.resources.how_title
+import dev.kevin.kevtortue.resources.language_device
 import dev.kevin.kevtortue.resources.settings_fair
 import dev.kevin.kevtortue.resources.settings_haptics
+import dev.kevin.kevtortue.resources.settings_language
 import dev.kevin.kevtortue.resources.settings_music
 import dev.kevin.kevtortue.resources.settings_reset
 import dev.kevin.kevtortue.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevtortue.ui.components.Panel
 import dev.kevin.kevtortue.ui.theme.LaguneColors
 import dev.kevin.kevtortue.ui.theme.LaguneTheme
 import dev.kevin.kevtortue.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = LaguneColors.Action, checkedThumbColor = LaguneColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = LaguneTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), LaguneTheme.type.bodyStrong, LaguneColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = LaguneTheme.type.heading, modifier = Modifier.semantics { heading() })
