@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Прилив дня — с уровня %1$d</string>
+    <string name="home_daily_done">Прилив дня пройден</string>
+    <string name="home_daily_pitch">Одна лагуна в день, для всех одинаковая</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Гнездо через %1$d уровень</item>
+        <item quantity="few">Гнездо через %1$d уровня</item>
+        <item quantity="many">Гнездо через %1$d уровней</item>
+        <item quantity="other">Гнездо через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Лагуна Эбрие</string>
+    <string name="stage_1">Дельта Салума</string>
+    <string name="stage_2">Озеро Нокуэ</string>
+    <string name="stage_3">Залив Лоанго</string>
+    <string name="stage_4">Остров Пойлан</string>
+    <string name="stage_5">Архипелаг Бижагош</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Прилив дня</string>
+    <string name="game_hard">Трудный уровень</string>
+    <string name="game_beyond">Открытое море</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_remaining_short">вода</string>
+    <string name="game_remaining_unknown">Воды закрасить: размер неизвестен</string>
+    <plurals name="game_remaining">
+        <item quantity="one">Закрась ещё %1$d клетку воды</item>
+        <item quantity="few">Закрась ещё %1$d клетки воды</item>
+        <item quantity="many">Закрась ещё %1$d клеток воды</item>
+        <item quantity="other">Закрась ещё %1$d клетки воды</item>
+    </plurals>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+    <string name="board_label">Лагуна %1$d × %2$d клеток</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Строка %1$d, столбец %2$d: %3$s</string>
+    <string name="cell_empty">пусто</string>
+    <string name="cell_water">вода</string>
+    <string name="cell_sand">точно песок</string>
+    <plurals name="cell_clue">
+        <item quantity="one">остров из %1$d клетки</item>
+        <item quantity="few">остров из %1$d клеток</item>
+        <item quantity="many">остров из %1$d клеток</item>
+        <item quantity="other">остров из %1$d клетки</item>
+    </plurals>
+    <string name="cell_mystery">таинственный остров</string>
+    <string name="cell_reef">риф, всегда вода</string>
+    <string name="cell_fault">, ошибка</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">Коснись клетки: она станет водой. Окружи 1 водой.</string>
+    <string name="lesson_island">Каждое число — это остров такого размера. Всё остальное — вода.</string>
+    <string name="lesson_pool">Никаких квадратов воды 2×2: вся вода связана в одно целое.</string>
+    <string name="lesson_sand">Два касания: точно песок, кусочек острова. Три: клетка очищается.</string>
+    <plurals name="touched_clue">
+        <item quantity="one">Здесь растёт остров из %1$d клетки: его число не двигается.</item>
+        <item quantity="few">Здесь растёт остров из %1$d клеток: его число не двигается.</item>
+        <item quantity="many">Здесь растёт остров из %1$d клеток: его число не двигается.</item>
+        <item quantity="other">Здесь растёт остров из %1$d клетки: его число не двигается.</item>
+    </plurals>
+    <string name="touched_mystery">Таинственный остров: его размер тебе предстоит найти.</string>
+    <string name="touched_reef">Риф: это всегда вода.</string>
+    <string name="hint_island_full">Этот остров уже нужного размера: мигающая клетка — вода.</string>
+    <string name="hint_separate">Эта клетка коснулась бы двух островов: это вода.</string>
+    <string name="hint_overflow">Здесь остров стал бы слишком большим: это вода.</string>
+    <string name="hint_pool">Три клетки воды квадратом: четвёртая — остров.</string>
+    <string name="hint_unreachable">Ни одному острову не хватит места дотянуться сюда: это вода.</string>
+    <string name="hint_island_exit">Этот остров должен расти, а выход у него один: это остров.</string>
+    <string name="hint_water_exit">Эта вода должна соединиться с остальной, а выход у неё один: это вода.</string>
+    <string name="hint_sand_exit">Этот песок должен дойти до числа, а выход у него один: это остров.</string>
+    <string name="hint_try_land">Если бы здесь был остров, %1$s. Значит, это вода.</string>
+    <string name="hint_try_water">Если бы здесь была вода, %1$s. Значит, это остров.</string>
+    <string name="hint_wrong">Мигающая клетка закрашена неверно: исправь её.</string>
+    <string name="hint_none">Тут подсказать нечего: твой ход.</string>
+    <string name="dead_end">Лагуна заполнена, но одна клетка не на месте. Отмени ход!</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_big_islands">большие острова</string>
+    <string name="feature_reefs">рифы, всегда в воде</string>
+    <string name="feature_mystery">таинственные острова</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">образовался бы квадрат воды</string>
+    <string name="because_cut">вода оказалась бы разорвана</string>
+    <string name="because_big">остров стал бы слишком большим</string>
+    <string name="because_small">остров остался бы слишком маленьким</string>
+    <string name="because_two">на острове оказалось бы два числа</string>
+    <string name="because_none">остров остался бы без числа</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Игра сохранена, клетка за клеткой.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Лагуна нарисована!</string>
+    <string name="win_title_1">Все острова!</string>
+    <string name="win_title_2">Полный штиль!</string>
+    <string name="win_title_3">Славный прилив!</string>
+    <string name="win_title_4">Курс выдержан!</string>
+    <string name="win_title_5">Земля на горизонте!</string>
+    <string name="win_title_6">Чистые воды!</string>
+    <string name="win_title_7">Браво, капитан!</string>
+    <string name="win_praise_3">Без подсказок и без отмен: идеально.</string>
+    <string name="win_praise_2">Ни одной подсказки: отлично сыграно.</string>
+    <string name="win_praise_1">Лагуна нарисована, с небольшой помощью.</string>
+    <plurals name="win_water">
+        <item quantity="one">%1$d клетка воды одним целым, ни одной лишней.</item>
+        <item quantity="few">%1$d клетки воды одним целым, ни одной лишней.</item>
+        <item quantity="many">%1$d клеток воды одним целым, ни одной лишней.</item>
+        <item quantity="other">%1$d клетки воды одним целым, ни одной лишней.</item>
+    </plurals>
+    <string name="win_chest_open">Гнездо проклюнулось! Черепашка из «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">Квадрат воды!</string>
+    <string name="lost_pool_text">Четыре клетки воды квадратом — нельзя: одна из них остров.</string>
+    <string name="lost_cut_title">Вода разорвана!</string>
+    <string name="lost_cut_text">Вся вода должна быть одним целым. Здесь лужица отрезана от остальной.</string>
+    <string name="lost_big_title">Остров слишком большой!</string>
+    <string name="lost_big_text">В этом острове больше клеток, чем его число.</string>
+    <string name="lost_small_title">Остров слишком маленький!</string>
+    <string name="lost_small_text">Вода окружила этот остров раньше, чем он дорос до своего числа.</string>
+    <string name="lost_two_title">Два числа, один остров!</string>
+    <string name="lost_two_text">На каждом острове только одно число: раздели их водой.</string>
+    <string name="lost_none_title">Остров без числа!</string>
+    <string name="lost_none_text">Этот песок заперт без числа: на каждом острове должно быть одно.</string>
+    <string name="lost_undo">Отменить последний ход</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Каждое число — зародыш острова такого размера. На каждом острове ровно одно число.</string>
+    <string name="how_2">Коснись клетки: вода. Ещё раз: точно песок, кусочек острова. Ещё раз: клетка очищается.</string>
+    <string name="how_3">Вся вода связана в одно целое и никогда не образует квадрат воды 2×2.</string>
+    <string name="how_4">Отмена, подсказки и новый старт бесплатны и без ограничений.</string>
+    <string name="settings_fair">Здесь нет навязанной рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Коснись ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Блокнот лагуны</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Черепашка вылупилась</string>
+    <string name="album_stamp_todo">Гнездо ещё ждёт</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден в открытом море.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено в открытом море.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено в открытом море.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено в открытом море.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Tide of the day from level %1$d</string>
+    <string name="home_daily_done">Tide of the day complete</string>
+    <string name="home_daily_pitch">One lagoon a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Nest in %1$d level</item>
+        <item quantity="other">Nest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Ébrié Lagoon</string>
+    <string name="stage_1">Saloum Delta</string>
+    <string name="stage_2">Lake Nokoué</string>
+    <string name="stage_3">Loango Bay</string>
+    <string name="stage_4">Poilão Island</string>
+    <string name="stage_5">Bijagós Archipelago</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Tide of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Open sea</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_remaining_short">water</string>
+    <string name="game_remaining_unknown">Water to paint: size unknown</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d water square to paint</item>
+        <item quantity="other">%1$d water squares to paint</item>
+    </plurals>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+    <string name="board_label">Lagoon of %1$d by %2$d squares</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Row %1$d, column %2$d: %3$s</string>
+    <string name="cell_empty">empty</string>
+    <string name="cell_water">water</string>
+    <string name="cell_sand">sure sand</string>
+    <plurals name="cell_clue">
+        <item quantity="one">island of %1$d square</item>
+        <item quantity="other">island of %1$d squares</item>
+    </plurals>
+    <string name="cell_mystery">mystery island</string>
+    <string name="cell_reef">reef, always water</string>
+    <string name="cell_fault">, wrong</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">Tap a square: it turns to water. Surround the 1 with water.</string>
+    <string name="lesson_island">Each number is an island of that size. Everything else is water.</string>
+    <string name="lesson_pool">Never a 2×2 square of water: all the water stays in one piece.</string>
+    <string name="lesson_sand">Tap twice: sure sand, a bit of island. Three times: the square clears.</string>
+    <plurals name="touched_clue">
+        <item quantity="one">An island of %1$d square grows here: its number stays put.</item>
+        <item quantity="other">An island of %1$d squares grows here: its number stays put.</item>
+    </plurals>
+    <string name="touched_mystery">Mystery island: its size is yours to find.</string>
+    <string name="touched_reef">A reef: it’s always water.</string>
+    <string name="hint_island_full">This island has reached its size: the flashing square is water.</string>
+    <string name="hint_separate">This square would touch two islands: it’s water.</string>
+    <string name="hint_overflow">Here, an island would grow too big: it’s water.</string>
+    <string name="hint_pool">Three water squares in a square: the fourth is island.</string>
+    <string name="hint_unreachable">No island has room to reach this far: it’s water.</string>
+    <string name="hint_island_exit">This island must grow and has only one way out: it’s island.</string>
+    <string name="hint_water_exit">This water must join the rest and has only one way out: it’s water.</string>
+    <string name="hint_sand_exit">This sand must reach a number and has only one way out: it’s island.</string>
+    <string name="hint_try_land">If it were island, %1$s. So it’s water.</string>
+    <string name="hint_try_water">If it were water, %1$s. So it’s island.</string>
+    <string name="hint_wrong">The flashing square is painted wrong: fix it.</string>
+    <string name="hint_none">Nothing to suggest here: your move.</string>
+    <string name="dead_end">The lagoon is full, but one square is off. Undo a move!</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_islands">big islands</string>
+    <string name="feature_reefs">reefs, always in the water</string>
+    <string name="feature_mystery">mystery islands</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">a square of water would form</string>
+    <string name="because_cut">the water would be cut off</string>
+    <string name="because_big">an island would be too big</string>
+    <string name="because_small">an island would stay too small</string>
+    <string name="because_two">an island would have two numbers</string>
+    <string name="because_none">an island would have no number</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, square by square.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Lagoon drawn!</string>
+    <string name="win_title_1">Every island!</string>
+    <string name="win_title_2">Calm waters!</string>
+    <string name="win_title_3">Fine tide!</string>
+    <string name="win_title_4">Steady as she goes!</string>
+    <string name="win_title_5">Land ho!</string>
+    <string name="win_title_6">Crystal-clear waters!</string>
+    <string name="win_title_7">Well done, captain!</string>
+    <string name="win_praise_3">No help, no going back: perfect.</string>
+    <string name="win_praise_2">Not a single hint: well played.</string>
+    <string name="win_praise_1">Lagoon drawn, with a little help.</string>
+    <plurals name="win_water">
+        <item quantity="one">%1$d water square in one piece, not one too many.</item>
+        <item quantity="other">%1$d water squares in one piece, not one too many.</item>
+    </plurals>
+    <string name="win_chest_open">The nest hatches! The turtle from “%1$s” joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">Square of water!</string>
+    <string name="lost_pool_text">Four water squares in a square aren’t allowed: one of them is island.</string>
+    <string name="lost_cut_title">Water cut off!</string>
+    <string name="lost_cut_text">All the water must stay in one piece. Here, a puddle is cut off from the rest.</string>
+    <string name="lost_big_title">Island too big!</string>
+    <string name="lost_big_text">This island has more squares than its number.</string>
+    <string name="lost_small_title">Island too small!</string>
+    <string name="lost_small_text">The water closes in on this island before it reaches its number.</string>
+    <string name="lost_two_title">Two numbers, one island!</string>
+    <string name="lost_two_text">Each island holds only one number: separate them with water.</string>
+    <string name="lost_none_title">Island without a number!</string>
+    <string name="lost_none_text">This sand is closed in with no number: every island holds one.</string>
+    <string name="lost_undo">Undo the last move</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Each number is the seed of an island of that size. Each island holds just one number.</string>
+    <string name="how_2">Tap a square: water. Again: sure sand, a bit of island. Again: the square clears.</string>
+    <string name="how_3">All the water stays in one piece, and never forms a 2×2 square of water.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Lagoon notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Turtle hatched</string>
+    <string name="album_stamp_todo">Nest still to hatch</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won on the open sea.</item>
+        <item quantity="other">And %1$d levels won on the open sea.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

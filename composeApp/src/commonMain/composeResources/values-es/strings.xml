@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir en el nivel %1$d</string>
+    <string name="home_daily_locked">Marea del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Marea del día superada</string>
+    <string name="home_daily_pitch">Una laguna al día, la misma para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Nido en %1$d nivel</item>
+        <item quantity="other">Nido en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">Laguna Ébrié</string>
+    <string name="stage_1">Delta del Saloum</string>
+    <string name="stage_2">Lago Nokoué</string>
+    <string name="stage_3">Bahía de Loango</string>
+    <string name="stage_4">Isla de Poilão</string>
+    <string name="stage_5">Archipiélago de las Bijagós</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Marea del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Mar adentro</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_remaining_short">agua</string>
+    <string name="game_remaining_unknown">Agua por pintar: tamaño desconocido</string>
+    <plurals name="game_remaining">
+        <item quantity="one">%1$d casilla de agua por pintar</item>
+        <item quantity="other">%1$d casillas de agua por pintar</item>
+    </plurals>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+    <string name="board_label">Laguna de %1$d por %2$d casillas</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">Fila %1$d, columna %2$d: %3$s</string>
+    <string name="cell_empty">vacía</string>
+    <string name="cell_water">agua</string>
+    <string name="cell_sand">arena segura</string>
+    <plurals name="cell_clue">
+        <item quantity="one">isla de %1$d casilla</item>
+        <item quantity="other">isla de %1$d casillas</item>
+    </plurals>
+    <string name="cell_mystery">isla misteriosa</string>
+    <string name="cell_reef">arrecife, siempre agua</string>
+    <string name="cell_fault">, incorrecta</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">Toca una casilla: se vuelve agua. Rodea el 1 de agua.</string>
+    <string name="lesson_island">Cada número es una isla de ese tamaño. Todo lo demás es agua.</string>
+    <string name="lesson_pool">Nunca un cuadrado de agua de 2×2: el agua forma un solo bloque.</string>
+    <string name="lesson_sand">Toca dos veces: arena segura, un trozo de isla. Tres veces: la casilla se borra.</string>
+    <plurals name="touched_clue">
+        <item quantity="one">Aquí crece una isla de %1$d casilla: su número no se mueve.</item>
+        <item quantity="other">Aquí crece una isla de %1$d casillas: su número no se mueve.</item>
+    </plurals>
+    <string name="touched_mystery">Isla misteriosa: su tamaño lo descubres tú.</string>
+    <string name="touched_reef">Un arrecife: siempre es agua.</string>
+    <string name="hint_island_full">Esta isla ya tiene su tamaño: la casilla que parpadea es agua.</string>
+    <string name="hint_separate">Esta casilla tocaría dos islas: es agua.</string>
+    <string name="hint_overflow">Aquí una isla se haría demasiado grande: es agua.</string>
+    <string name="hint_pool">Tres casillas de agua en cuadrado: la cuarta es isla.</string>
+    <string name="hint_unreachable">Ninguna isla tiene sitio para llegar hasta aquí: es agua.</string>
+    <string name="hint_island_exit">Esta isla tiene que crecer y solo tiene una salida: es isla.</string>
+    <string name="hint_water_exit">Esta agua tiene que unirse al resto y solo tiene una salida: es agua.</string>
+    <string name="hint_sand_exit">Esta arena tiene que llegar a un número y solo tiene una salida: es isla.</string>
+    <string name="hint_try_land">Si fuera isla, %1$s. Así que es agua.</string>
+    <string name="hint_try_water">Si fuera agua, %1$s. Así que es isla.</string>
+    <string name="hint_wrong">La casilla que parpadea está mal pintada: corrígela.</string>
+    <string name="hint_none">Nada que sugerir aquí: te toca a ti.</string>
+    <string name="dead_end">La laguna está llena, pero una casilla falla. ¡Deshaz un movimiento!</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_big_islands">las islas grandes</string>
+    <string name="feature_reefs">los arrecifes, siempre en el agua</string>
+    <string name="feature_mystery">las islas misteriosas</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">se formaría un cuadrado de agua</string>
+    <string name="because_cut">el agua quedaría cortada</string>
+    <string name="because_big">una isla sería demasiado grande</string>
+    <string name="because_small">una isla se quedaría demasiado pequeña</string>
+    <string name="because_two">una isla tendría dos números</string>
+    <string name="because_none">una isla no tendría número</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida está guardada, casilla a casilla.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Laguna dibujada!</string>
+    <string name="win_title_1">¡Todas las islas!</string>
+    <string name="win_title_2">¡Mar en calma!</string>
+    <string name="win_title_3">¡Bonita marea!</string>
+    <string name="win_title_4">¡Rumbo firme!</string>
+    <string name="win_title_5">¡Tierra a la vista!</string>
+    <string name="win_title_6">¡Aguas claras!</string>
+    <string name="win_title_7">¡Bravo, capitán!</string>
+    <string name="win_praise_3">Sin ayuda ni marcha atrás: perfecto.</string>
+    <string name="win_praise_2">Sin una sola pista: bien jugado.</string>
+    <string name="win_praise_1">Laguna dibujada, con una ayudita.</string>
+    <plurals name="win_water">
+        <item quantity="one">%1$d casilla de agua de un solo bloque, ni una de más.</item>
+        <item quantity="other">%1$d casillas de agua de un solo bloque, ni una de más.</item>
+    </plurals>
+    <string name="win_chest_open">¡El nido eclosiona! La tortuga de «%1$s» se suma a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">¡Cuadrado de agua!</string>
+    <string name="lost_pool_text">Cuatro casillas de agua en cuadrado no se permiten: una de ellas es isla.</string>
+    <string name="lost_cut_title">¡Agua cortada!</string>
+    <string name="lost_cut_text">Toda el agua debe formar un solo bloque. Aquí un charco queda separado del resto.</string>
+    <string name="lost_big_title">¡Isla demasiado grande!</string>
+    <string name="lost_big_text">Esta isla tiene más casillas que su número.</string>
+    <string name="lost_small_title">¡Isla demasiado pequeña!</string>
+    <string name="lost_small_text">El agua encierra esta isla antes de que alcance su número.</string>
+    <string name="lost_two_title">¡Dos números, una isla!</string>
+    <string name="lost_two_text">Cada isla tiene un solo número: sepáralos con agua.</string>
+    <string name="lost_none_title">¡Isla sin número!</string>
+    <string name="lost_none_text">Esta arena está encerrada sin número: cada isla tiene uno.</string>
+    <string name="lost_undo">Deshacer el último movimiento</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo se juega</string>
+    <string name="how_1">Cada número es la semilla de una isla de ese tamaño. Cada isla tiene un solo número.</string>
+    <string name="how_2">Toca una casilla: agua. Otra vez: arena segura, un trozo de isla. Otra vez: la casilla se borra.</string>
+    <string name="how_3">Toda el agua forma un solo bloque, sin formar nunca un cuadrado de agua de 2×2.</string>
+    <string name="how_4">Deshacer, las pistas y empezar de nuevo son gratis y sin límite.</string>
+    <string name="settings_fair">Aquí no hay anuncios obligatorios, ni vidas, ni esperas, ni cuentas. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">Cuaderno de la laguna</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Tortuga nacida</string>
+    <string name="album_stamp_todo">Nido por eclosionar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado mar adentro.</item>
+        <item quantity="other">Y %1$d niveles ganados mar adentro.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

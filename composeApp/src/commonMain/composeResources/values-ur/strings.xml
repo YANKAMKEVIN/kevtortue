@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_daily_locked">آج کا جوار لیول %1$d سے</string>
+    <string name="home_daily_done">آج کا جوار مکمل</string>
+    <string name="home_daily_pitch">ہر دن ایک لیگون، سب کے لیے ایک جیسا</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد گھونسلا</item>
+        <item quantity="other">%1$d لیول بعد گھونسلا</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">ایبریے لیگون</string>
+    <string name="stage_1">سالوم ڈیلٹا</string>
+    <string name="stage_2">نوکوئے جھیل</string>
+    <string name="stage_3">لوانگو خلیج</string>
+    <string name="stage_4">پوئیلاؤ جزیرہ</string>
+    <string name="stage_5">بیجاگوس جزائر</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کا جوار</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">کھلا سمندر</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_remaining_short">پانی</string>
+    <string name="game_remaining_unknown">رنگنے کو پانی: تعداد نامعلوم</string>
+    <plurals name="game_remaining">
+        <item quantity="one">پانی کا %1$d خانہ رنگنا ہے</item>
+        <item quantity="other">پانی کے %1$d خانے رنگنے ہیں</item>
+    </plurals>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">پھر کھیلیں</string>
+    <string name="board_label">%1$d × %2$d خانوں کا لیگون</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">قطار %1$d، کالم %2$d: %3$s</string>
+    <string name="cell_empty">خالی</string>
+    <string name="cell_water">پانی</string>
+    <string name="cell_sand">پکی ریت</string>
+    <plurals name="cell_clue">
+        <item quantity="one">%1$d خانے کا جزیرہ</item>
+        <item quantity="other">%1$d خانوں کا جزیرہ</item>
+    </plurals>
+    <string name="cell_mystery">پراسرار جزیرہ</string>
+    <string name="cell_reef">چٹان، ہمیشہ پانی</string>
+    <string name="cell_fault">، غلط</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">کسی خانے کو چھوئیں: وہ پانی بن جاتا ہے۔ 1 کو پانی سے گھیریں۔</string>
+    <string name="lesson_island">ہر عدد اتنے ہی سائز کا جزیرہ ہے۔ باقی سب پانی ہے۔</string>
+    <string name="lesson_pool">پانی کا 2×2 مربع کبھی نہیں: سارا پانی ایک ساتھ جڑا رہتا ہے۔</string>
+    <string name="lesson_sand">دو بار چھوئیں: پکی ریت، جزیرے کا حصہ۔ تین بار: خانہ صاف۔</string>
+    <plurals name="touched_clue">
+        <item quantity="one">یہاں %1$d خانے کا جزیرہ اگتا ہے: اس کا عدد نہیں ہلتا۔</item>
+        <item quantity="other">یہاں %1$d خانوں کا جزیرہ اگتا ہے: اس کا عدد نہیں ہلتا۔</item>
+    </plurals>
+    <string name="touched_mystery">پراسرار جزیرہ: اس کا سائز آپ کو ڈھونڈنا ہے۔</string>
+    <string name="touched_reef">ایک چٹان: یہ ہمیشہ پانی ہے۔</string>
+    <string name="hint_island_full">یہ جزیرہ اپنے سائز کو پہنچ گیا: چمکتا خانہ پانی ہے۔</string>
+    <string name="hint_separate">یہ خانہ دو جزیروں کو چھو لیتا: یہ پانی ہے۔</string>
+    <string name="hint_overflow">یہاں کوئی جزیرہ بہت بڑا ہو جاتا: یہ پانی ہے۔</string>
+    <string name="hint_pool">تین پانی والے خانے مربع بناتے ہیں: چوتھا جزیرہ ہے۔</string>
+    <string name="hint_unreachable">کوئی بھی جزیرہ یہاں تک نہیں پہنچ سکتا: یہ پانی ہے۔</string>
+    <string name="hint_island_exit">اس جزیرے کو بڑھنا ہے اور اس کا ایک ہی راستہ ہے: یہ جزیرہ ہے۔</string>
+    <string name="hint_water_exit">اس پانی کو باقی سے جڑنا ہے اور اس کا ایک ہی راستہ ہے: یہ پانی ہے۔</string>
+    <string name="hint_sand_exit">اس ریت کو کسی عدد تک پہنچنا ہے اور اس کا ایک ہی راستہ ہے: یہ جزیرہ ہے۔</string>
+    <string name="hint_try_land">اگر یہ جزیرہ ہوتا تو %1$s۔ اس لیے یہ پانی ہے۔</string>
+    <string name="hint_try_water">اگر یہ پانی ہوتا تو %1$s۔ اس لیے یہ جزیرہ ہے۔</string>
+    <string name="hint_wrong">چمکتا خانہ غلط رنگا ہے: اسے ٹھیک کریں۔</string>
+    <string name="hint_none">یہاں کوئی مشورہ نہیں: آپ کی باری۔</string>
+    <string name="dead_end">لیگون بھر گیا، پر ایک خانہ گڑبڑ ہے۔ ایک چال واپس لیں!</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_big_islands">بڑے جزیرے</string>
+    <string name="feature_reefs">چٹانیں، ہمیشہ پانی میں</string>
+    <string name="feature_mystery">پراسرار جزیرے</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">پانی کا ایک مربع بن جاتا</string>
+    <string name="because_cut">پانی کٹ جاتا</string>
+    <string name="because_big">کوئی جزیرہ بہت بڑا ہو جاتا</string>
+    <string name="because_small">کوئی جزیرہ بہت چھوٹا رہ جاتا</string>
+    <string name="because_two">کسی جزیرے میں دو عدد ہوتے</string>
+    <string name="because_none">کسی جزیرے میں کوئی عدد نہ ہوتا</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">آپ کا کھیل ہر خانے کے ساتھ محفوظ ہے۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">نئے سرے سے شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">لیگون بن گیا!</string>
+    <string name="win_title_1">سارے جزیرے!</string>
+    <string name="win_title_2">پرسکون سمندر!</string>
+    <string name="win_title_3">شاندار جوار!</string>
+    <string name="win_title_4">سمت پکی!</string>
+    <string name="win_title_5">زمین نظر آئی!</string>
+    <string name="win_title_6">صاف پانی!</string>
+    <string name="win_title_7">شاباش، کپتان!</string>
+    <string name="win_praise_3">نہ مدد، نہ کوئی چال واپس: لاجواب۔</string>
+    <string name="win_praise_2">ایک بھی اشارہ نہیں: بہت خوب۔</string>
+    <string name="win_praise_1">لیگون بن گیا، تھوڑی سی مدد کے ساتھ۔</string>
+    <plurals name="win_water">
+        <item quantity="one">پانی کا %1$d خانہ، ایک ساتھ جڑا، ایک بھی زیادہ نہیں۔</item>
+        <item quantity="other">پانی کے %1$d خانے، ایک ساتھ جڑے، ایک بھی زیادہ نہیں۔</item>
+    </plurals>
+    <string name="win_chest_open">گھونسلے سے بچہ نکلا! ”%1$s“ کا کچھوا آپ کی ڈائری میں شامل ہو گیا۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">پانی کا مربع!</string>
+    <string name="lost_pool_text">چار پانی والے خانوں کا مربع منع ہے: ان میں سے ایک جزیرہ ہے۔</string>
+    <string name="lost_cut_title">پانی کٹ گیا!</string>
+    <string name="lost_cut_text">سارا پانی ایک ساتھ جڑا ہونا چاہیے۔ یہاں ایک جوہڑ باقی سے کٹا ہوا ہے۔</string>
+    <string name="lost_big_title">جزیرہ بہت بڑا!</string>
+    <string name="lost_big_text">اس جزیرے میں اس کے عدد سے زیادہ خانے ہیں۔</string>
+    <string name="lost_small_title">جزیرہ بہت چھوٹا!</string>
+    <string name="lost_small_text">پانی نے اس جزیرے کو اس کے عدد تک پہنچنے سے پہلے ہی گھیر لیا۔</string>
+    <string name="lost_two_title">دو عدد، ایک جزیرہ!</string>
+    <string name="lost_two_text">ہر جزیرے میں بس ایک عدد ہوتا ہے: انہیں پانی سے الگ کریں۔</string>
+    <string name="lost_none_title">بغیر عدد کا جزیرہ!</string>
+    <string name="lost_none_text">یہ ریت بغیر عدد کے گھر گئی ہے: ہر جزیرے میں ایک عدد ہوتا ہے۔</string>
+    <string name="lost_undo">آخری چال واپس لیں</string>
+    <string name="lost_restart">نئے سرے سے شروع کریں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">تھرتھراہٹ</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ہر عدد اتنے ہی سائز کے جزیرے کا بیج ہے۔ ہر جزیرے میں بس ایک عدد ہوتا ہے۔</string>
+    <string name="how_2">خانہ چھوئیں: پانی۔ پھر سے: پکی ریت، جزیرے کا حصہ۔ پھر سے: خانہ صاف۔</string>
+    <string name="how_3">سارا پانی ایک ساتھ جڑا رہتا ہے، اور کبھی 2×2 کا مربع نہیں بناتا۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور نئے سرے سے شروع کرنا مفت اور بے حساب ہیں۔</string>
+    <string name="settings_fair">یہاں نہ زبردستی کے اشتہار، نہ جانیں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">لیگون کی ڈائری</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">کچھوا نکل آیا</string>
+    <string name="album_stamp_todo">گھونسلا ابھی باقی</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبا سلسلہ: %1$d دن</item>
+        <item quantity="other">سب سے لمبا سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور کھلے سمندر میں %1$d لیول جیتا۔</item>
+        <item quantity="other">اور کھلے سمندر میں %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

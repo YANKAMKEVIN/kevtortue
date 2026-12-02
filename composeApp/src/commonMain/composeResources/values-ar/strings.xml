@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">تابع المستوى %1$d</string>
+    <string name="home_daily_locked">مدّ اليوم من المستوى %1$d</string>
+    <string name="home_daily_done">أكملت مدّ اليوم</string>
+    <string name="home_daily_pitch">بحيرة كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">عشّ بعد %1$d مستوى</item>
+        <item quantity="one">عشّ بعد مستوى واحد</item>
+        <item quantity="two">عشّ بعد مستويين</item>
+        <item quantity="few">عشّ بعد %1$d مستويات</item>
+        <item quantity="many">عشّ بعد %1$d مستوى</item>
+        <item quantity="other">عشّ بعد %1$d مستوى</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم متتالٍ</item>
+        <item quantity="one">يوم واحد متتالٍ</item>
+        <item quantity="two">يومان متتاليان</item>
+        <item quantity="few">%1$d أيام متتالية</item>
+        <item quantity="many">%1$d يومًا متتاليًا</item>
+        <item quantity="other">%1$d يوم متتالٍ</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">بحيرة إبريي</string>
+    <string name="stage_1">دلتا سالوم</string>
+    <string name="stage_2">بحيرة نوكوي</string>
+    <string name="stage_3">خليج لوانغو</string>
+    <string name="stage_4">جزيرة بويلاو</string>
+    <string name="stage_5">أرخبيل بيجاغوس</string>
+
+    <!-- Partie -->
+    <string name="game_level">المستوى %1$d</string>
+    <string name="game_daily">مدّ اليوم</string>
+    <string name="game_hard">مستوى صعب</string>
+    <string name="game_beyond">عرض البحر</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="game_remaining_short">ماء</string>
+    <string name="game_remaining_unknown">ماء للتلوين: الحجم مجهول</string>
+    <plurals name="game_remaining">
+        <item quantity="zero">%1$d خانة ماء للتلوين</item>
+        <item quantity="one">بقيت خانة ماء واحدة للتلوين</item>
+        <item quantity="two">بقيت خانتا ماء للتلوين</item>
+        <item quantity="few">بقيت %1$d خانات ماء للتلوين</item>
+        <item quantity="many">بقيت %1$d خانة ماء للتلوين</item>
+        <item quantity="other">بقيت %1$d خانة ماء للتلوين</item>
+    </plurals>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_restart">أعد اللعب</string>
+    <string name="board_label">بحيرة من %1$d × %2$d خانة</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">الصف %1$d، العمود %2$d: %3$s</string>
+    <string name="cell_empty">فارغة</string>
+    <string name="cell_water">ماء</string>
+    <string name="cell_sand">رمل مؤكد</string>
+    <plurals name="cell_clue">
+        <item quantity="zero">جزيرة من %1$d خانة</item>
+        <item quantity="one">جزيرة من خانة واحدة</item>
+        <item quantity="two">جزيرة من خانتين</item>
+        <item quantity="few">جزيرة من %1$d خانات</item>
+        <item quantity="many">جزيرة من %1$d خانة</item>
+        <item quantity="other">جزيرة من %1$d خانة</item>
+    </plurals>
+    <string name="cell_mystery">جزيرة غامضة</string>
+    <string name="cell_reef">شعاب، ماء دائمًا</string>
+    <string name="cell_fault">، خاطئة</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">المس خانة: تصير ماءً. أحِط الرقم 1 بالماء.</string>
+    <string name="lesson_island">كل رقم جزيرة بهذا الحجم. وكل ما عداها ماء.</string>
+    <string name="lesson_pool">لا مربع ماء 2×2 أبدًا: الماء كله متصل قطعة واحدة.</string>
+    <string name="lesson_sand">لمستان: رمل مؤكد، قطعة من جزيرة. ثلاث: تُمسح الخانة.</string>
+    <plurals name="touched_clue">
+        <item quantity="zero">هنا تنمو جزيرة من %1$d خانة: رقمها لا يتحرك.</item>
+        <item quantity="one">هنا تنمو جزيرة من خانة واحدة: رقمها لا يتحرك.</item>
+        <item quantity="two">هنا تنمو جزيرة من خانتين: رقمها لا يتحرك.</item>
+        <item quantity="few">هنا تنمو جزيرة من %1$d خانات: رقمها لا يتحرك.</item>
+        <item quantity="many">هنا تنمو جزيرة من %1$d خانة: رقمها لا يتحرك.</item>
+        <item quantity="other">هنا تنمو جزيرة من %1$d خانة: رقمها لا يتحرك.</item>
+    </plurals>
+    <string name="touched_mystery">جزيرة غامضة: حجمها عليك أن تكتشفه.</string>
+    <string name="touched_reef">شعاب: إنها ماء دائمًا.</string>
+    <string name="hint_island_full">بلغت هذه الجزيرة حجمها: الخانة الوامضة ماء.</string>
+    <string name="hint_separate">هذه الخانة ستلمس جزيرتين: إنها ماء.</string>
+    <string name="hint_overflow">هنا ستصير جزيرة أكبر من اللازم: إنها ماء.</string>
+    <string name="hint_pool">ثلاث خانات ماء على شكل مربع: الرابعة جزيرة.</string>
+    <string name="hint_unreachable">لا جزيرة لديها متسع لتصل إلى هنا: إنها ماء.</string>
+    <string name="hint_island_exit">هذه الجزيرة يجب أن تكبر وليس لها إلا منفذ واحد: إنها جزيرة.</string>
+    <string name="hint_water_exit">هذا الماء يجب أن يتصل بالباقي وليس له إلا منفذ واحد: إنه ماء.</string>
+    <string name="hint_sand_exit">هذا الرمل يجب أن يصل إلى رقم وليس له إلا منفذ واحد: إنه جزيرة.</string>
+    <string name="hint_try_land">لو كانت هذه جزيرةً %1$s. إذن فهي ماء.</string>
+    <string name="hint_try_water">لو كانت هذه ماءً %1$s. إذن فهي جزيرة.</string>
+    <string name="hint_wrong">الخانة الوامضة ملوّنة خطأ: صحّحها.</string>
+    <string name="hint_none">لا شيء أنصح به هنا: دورك.</string>
+    <string name="dead_end">امتلأت البحيرة، لكن خانة ليست في محلها. تراجع عن حركة!</string>
+    <string name="upcoming">المستوى %1$d: %2$s</string>
+    <string name="feature_big_islands">الجزر الكبيرة</string>
+    <string name="feature_reefs">الشعاب، في الماء دائمًا</string>
+    <string name="feature_mystery">الجزر الغامضة</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">لتكوّن مربع من الماء</string>
+    <string name="because_cut">لانقطع الماء</string>
+    <string name="because_big">لصارت جزيرة أكبر من اللازم</string>
+    <string name="because_small">لبقيت جزيرة أصغر من اللازم</string>
+    <string name="because_two">لاحتوت جزيرة على رقمين</string>
+    <string name="because_none">لبقيت جزيرة بلا رقم</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، خانة بخانة.</string>
+    <string name="pause_resume">متابعة</string>
+    <string name="pause_restart">ابدأ من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">رُسمت البحيرة!</string>
+    <string name="win_title_1">كل الجزر!</string>
+    <string name="win_title_2">بحر هادئ!</string>
+    <string name="win_title_3">مدّ جميل!</string>
+    <string name="win_title_4">المسار ثابت!</string>
+    <string name="win_title_5">اليابسة في الأفق!</string>
+    <string name="win_title_6">مياه صافية!</string>
+    <string name="win_title_7">أحسنت يا قبطان!</string>
+    <string name="win_praise_3">بلا مساعدة ولا تراجع: ممتاز.</string>
+    <string name="win_praise_2">دون أي تلميح: أحسنت.</string>
+    <string name="win_praise_1">رُسمت البحيرة، مع قليل من المساعدة.</string>
+    <plurals name="win_water">
+        <item quantity="zero">%1$d خانة ماء متصلة، ولا واحدة زائدة.</item>
+        <item quantity="one">خانة ماء واحدة متصلة، ولا واحدة زائدة.</item>
+        <item quantity="two">خانتا ماء متصلتان، ولا واحدة زائدة.</item>
+        <item quantity="few">%1$d خانات ماء متصلة، ولا واحدة زائدة.</item>
+        <item quantity="many">%1$d خانة ماء متصلة، ولا واحدة زائدة.</item>
+        <item quantity="other">%1$d خانة ماء متصلة، ولا واحدة زائدة.</item>
+    </plurals>
+    <string name="win_chest_open">فقس العشّ! سلحفاة «%1$s» تنضم إلى دفترك.</string>
+    <string name="win_unlock">في المستوى التالي: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">مربع ماء!</string>
+    <string name="lost_pool_text">أربع خانات ماء على شكل مربع ممنوعة: إحداها جزيرة.</string>
+    <string name="lost_cut_title">الماء منقطع!</string>
+    <string name="lost_cut_text">يجب أن يكون الماء كله متصلًا. هنا بركة صغيرة مفصولة عن الباقي.</string>
+    <string name="lost_big_title">جزيرة كبيرة جدًا!</string>
+    <string name="lost_big_text">في هذه الجزيرة خانات أكثر من رقمها.</string>
+    <string name="lost_small_title">جزيرة صغيرة جدًا!</string>
+    <string name="lost_small_text">الماء يحاصر هذه الجزيرة قبل أن تبلغ رقمها.</string>
+    <string name="lost_two_title">رقمان في جزيرة واحدة!</string>
+    <string name="lost_two_text">كل جزيرة فيها رقم واحد فقط: افصل بينهما بالماء.</string>
+    <string name="lost_none_title">جزيرة بلا رقم!</string>
+    <string name="lost_none_text">هذا الرمل محاصر بلا رقم: كل جزيرة فيها رقم.</string>
+    <string name="lost_undo">تراجع عن آخر حركة</string>
+    <string name="lost_restart">ابدأ من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">كل رقم بذرة جزيرة بهذا الحجم. وكل جزيرة فيها رقم واحد فقط.</string>
+    <string name="how_2">المس خانة: ماء. مرة أخرى: رمل مؤكد، قطعة من جزيرة. مرة أخرى: تُمسح الخانة.</string>
+    <string name="how_3">الماء كله متصل قطعة واحدة، ولا يشكّل أبدًا مربع ماء 2×2.</string>
+    <string name="how_4">التراجع والتلميح والبدء من جديد مجانية وبلا حدود.</string>
+    <string name="settings_fair">هنا لا إعلانات مفروضة ولا أرواح ولا انتظار ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">امسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">دفتر البحيرة</string>
+    <string name="album_progress">%1$d / %2$d مستوى</string>
+    <string name="album_locked">يُفتح في المستوى %1$d</string>
+    <string name="album_stamp_done">فقست السلحفاة</string>
+    <string name="album_stamp_todo">عشّ ينتظر الفقس</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d مستوى رُبح في عرض البحر.</item>
+        <item quantity="one">ومستوى واحد رُبح في عرض البحر.</item>
+        <item quantity="two">ومستويان رُبحا في عرض البحر.</item>
+        <item quantity="few">و%1$d مستويات رُبحت في عرض البحر.</item>
+        <item quantity="many">و%1$d مستوى رُبح في عرض البحر.</item>
+        <item quantity="other">و%1$d مستوى رُبح في عرض البحر.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

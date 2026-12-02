@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日潮汐</string>
+    <string name="home_daily_done">每日潮汐已完成</string>
+    <string name="home_daily_pitch">每天一片潟湖，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关见海龟巢</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">埃布里耶潟湖</string>
+    <string name="stage_1">萨卢姆三角洲</string>
+    <string name="stage_2">诺库埃湖</string>
+    <string name="stage_3">卢安果湾</string>
+    <string name="stage_4">波伊朗岛</string>
+    <string name="stage_5">比热戈斯群岛</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日潮汐</string>
+    <string name="game_hard">难关</string>
+    <string name="game_beyond">远海</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_remaining_short">水</string>
+    <string name="game_remaining_unknown">待涂的水：数量未知</string>
+    <plurals name="game_remaining">
+        <item quantity="other">还有 %1$d 格水要涂</item>
+    </plurals>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+    <string name="board_label">%1$d × %2$d 格的潟湖</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">第 %1$d 行，第 %2$d 列：%3$s</string>
+    <string name="cell_empty">空</string>
+    <string name="cell_water">水</string>
+    <string name="cell_sand">确定的沙地</string>
+    <plurals name="cell_clue">
+        <item quantity="other">%1$d 格的岛</item>
+    </plurals>
+    <string name="cell_mystery">神秘岛</string>
+    <string name="cell_reef">礁石，始终是水</string>
+    <string name="cell_fault">，有误</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">点一个格子：它会变成水。用水把 1 围起来。</string>
+    <string name="lesson_island">每个数字是一座同样大小的岛。其余全是水。</string>
+    <string name="lesson_pool">不能有 2×2 的方块水：所有的水连成一片。</string>
+    <string name="lesson_sand">点两下：确定的沙地，岛的一部分。点三下：格子清空。</string>
+    <plurals name="touched_clue">
+        <item quantity="other">这里长着一座 %1$d 格的岛：它的数字不会动。</item>
+    </plurals>
+    <string name="touched_mystery">神秘岛：它有多大，由你来找。</string>
+    <string name="touched_reef">礁石：始终是水。</string>
+    <string name="hint_island_full">这座岛已经够大了：闪烁的格子是水。</string>
+    <string name="hint_separate">这一格会同时碰到两座岛：它是水。</string>
+    <string name="hint_overflow">这里会让一座岛变得太大：它是水。</string>
+    <string name="hint_pool">三格水围成方角：第四格是岛。</string>
+    <string name="hint_unreachable">没有哪座岛能伸到这里：它是水。</string>
+    <string name="hint_island_exit">这座岛还要长大，却只有一个出口：这里是岛。</string>
+    <string name="hint_water_exit">这片水要和其他水连上，却只有一个出口：这里是水。</string>
+    <string name="hint_sand_exit">这块沙地要连到一个数字，却只有一个出口：这里是岛。</string>
+    <string name="hint_try_land">如果这里是岛，%1$s。所以这里是水。</string>
+    <string name="hint_try_water">如果这里是水，%1$s。所以这里是岛。</string>
+    <string name="hint_wrong">闪烁的格子涂错了：改一下吧。</string>
+    <string name="hint_none">这里没什么可提示的：轮到你了。</string>
+    <string name="dead_end">潟湖涂满了，但有一格不对。撤销一步吧！</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_big_islands">大岛</string>
+    <string name="feature_reefs">礁石，始终在水里</string>
+    <string name="feature_mystery">神秘岛</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">就会出现一块方形的水</string>
+    <string name="because_cut">水就会被隔断</string>
+    <string name="because_big">就会有座岛太大</string>
+    <string name="because_small">就会有座岛太小</string>
+    <string name="because_two">就会有座岛有两个数字</string>
+    <string name="because_none">就会有座岛没有数字</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的进度已保存，每一格都在。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">潟湖画好了！</string>
+    <string name="win_title_1">岛屿全齐！</string>
+    <string name="win_title_2">风平浪静！</string>
+    <string name="win_title_3">好潮水！</string>
+    <string name="win_title_4">航向稳稳！</string>
+    <string name="win_title_5">看见陆地啦！</string>
+    <string name="win_title_6">水清见底！</string>
+    <string name="win_title_7">干得好，船长！</string>
+    <string name="win_praise_3">不靠提示也没撤销：完美。</string>
+    <string name="win_praise_2">一次提示都没用：干得漂亮。</string>
+    <string name="win_praise_1">潟湖画好了，靠了点小帮助。</string>
+    <plurals name="win_water">
+        <item quantity="other">%1$d 格水连成一片，一格不多。</item>
+    </plurals>
+    <string name="win_chest_open">海龟巢孵化啦！来自“%1$s”的小海龟收进了你的册子。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">方块水！</string>
+    <string name="lost_pool_text">四格水围成方块是不允许的：其中一格是岛。</string>
+    <string name="lost_cut_title">水被隔断了！</string>
+    <string name="lost_cut_text">所有的水都要连成一片。这里有一小洼水和其余的断开了。</string>
+    <string name="lost_big_title">岛太大了！</string>
+    <string name="lost_big_text">这座岛的格数比它的数字多。</string>
+    <string name="lost_small_title">岛太小了！</string>
+    <string name="lost_small_text">这座岛还没长到它的数字，就被水围住了。</string>
+    <string name="lost_two_title">两个数字，一座岛！</string>
+    <string name="lost_two_text">每座岛只能有一个数字：用水把它们隔开。</string>
+    <string name="lost_none_title">没有数字的岛！</string>
+    <string name="lost_none_text">这块沙地被围住了，却没有数字：每座岛都要有一个。</string>
+    <string name="lost_undo">撤销上一步</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">每个数字是一座同样大小的岛的种子。每座岛只有一个数字。</string>
+    <string name="how_2">点一下格子：水。再点：确定的沙地，岛的一部分。再点：格子清空。</string>
+    <string name="how_3">所有的水连成一片，绝不形成 2×2 的方块水。</string>
+    <string name="how_4">撤销、提示和重新开始都免费且不限次数。</string>
+    <string name="settings_fair">这里没有强制广告，没有体力，不用等待，无需账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即全部清除</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">潟湖册子</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">小海龟已孵出</string>
+    <string name="album_stamp_todo">待孵化的巢</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另在远海赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

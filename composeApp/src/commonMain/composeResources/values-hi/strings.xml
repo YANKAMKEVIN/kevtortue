@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">लेवल %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज का ज्वार लेवल %1$d से</string>
+    <string name="home_daily_done">आज का ज्वार पूरा</string>
+    <string name="home_daily_pitch">हर दिन एक लैगून, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d लेवल बाद घोंसला</item>
+        <item quantity="other">%1$d लेवल बाद घोंसला</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étapes de la route -->
+    <string name="stage_0">एब्री लैगून</string>
+    <string name="stage_1">सालूम डेल्टा</string>
+    <string name="stage_2">नोकुए झील</string>
+    <string name="stage_3">लोआंगो खाड़ी</string>
+    <string name="stage_4">पोइलाओ द्वीप</string>
+    <string name="stage_5">बिजागोस द्वीपसमूह</string>
+
+    <!-- Partie -->
+    <string name="game_level">लेवल %1$d</string>
+    <string name="game_daily">आज का ज्वार</string>
+    <string name="game_hard">कठिन लेवल</string>
+    <string name="game_beyond">खुला समुद्र</string>
+    <string name="game_pause">रोकें</string>
+    <string name="game_remaining_short">पानी</string>
+    <string name="game_remaining_unknown">रंगने को पानी: गिनती अज्ञात</string>
+    <plurals name="game_remaining">
+        <item quantity="one">पानी का %1$d खाना रंगना है</item>
+        <item quantity="other">पानी के %1$d खाने रंगने हैं</item>
+    </plurals>
+    <string name="tool_undo">वापस लें</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलें</string>
+    <string name="board_label">%1$d × %2$d खानों का लैगून</string>
+
+    <!-- Cases, pour les lecteurs d’écran -->
+    <string name="cell_label">पंक्ति %1$d, स्तंभ %2$d: %3$s</string>
+    <string name="cell_empty">खाली</string>
+    <string name="cell_water">पानी</string>
+    <string name="cell_sand">पक्की रेत</string>
+    <plurals name="cell_clue">
+        <item quantity="one">%1$d खाने का द्वीप</item>
+        <item quantity="other">%1$d खानों का द्वीप</item>
+    </plurals>
+    <string name="cell_mystery">रहस्यमय द्वीप</string>
+    <string name="cell_reef">चट्टान, हमेशा पानी</string>
+    <string name="cell_fault">, गलत</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_water">किसी खाने को छुएँ: वह पानी बन जाता है। 1 को पानी से घेरें।</string>
+    <string name="lesson_island">हर संख्या उतने ही आकार का द्वीप है। बाकी सब पानी है।</string>
+    <string name="lesson_pool">पानी का 2×2 वर्ग कभी नहीं: सारा पानी एक साथ जुड़ा रहता है।</string>
+    <string name="lesson_sand">दो बार छुएँ: पक्की रेत, द्वीप का हिस्सा। तीन बार: खाना साफ़।</string>
+    <plurals name="touched_clue">
+        <item quantity="one">यहाँ %1$d खाने का द्वीप उगता है: उसकी संख्या नहीं हिलती।</item>
+        <item quantity="other">यहाँ %1$d खानों का द्वीप उगता है: उसकी संख्या नहीं हिलती।</item>
+    </plurals>
+    <string name="touched_mystery">रहस्यमय द्वीप: इसका आकार आपको ढूँढना है।</string>
+    <string name="touched_reef">एक चट्टान: यह हमेशा पानी है।</string>
+    <string name="hint_island_full">यह द्वीप अपने आकार तक पहुँच गया: चमकता खाना पानी है।</string>
+    <string name="hint_separate">यह खाना दो द्वीपों को छू लेता: यह पानी है।</string>
+    <string name="hint_overflow">यहाँ कोई द्वीप बहुत बड़ा हो जाता: यह पानी है।</string>
+    <string name="hint_pool">तीन पानी वाले खाने वर्ग बनाते हैं: चौथा द्वीप है।</string>
+    <string name="hint_unreachable">कोई भी द्वीप यहाँ तक नहीं पहुँच सकता: यह पानी है।</string>
+    <string name="hint_island_exit">इस द्वीप को बढ़ना है और इसका एक ही रास्ता है: यह द्वीप है।</string>
+    <string name="hint_water_exit">इस पानी को बाकी से जुड़ना है और इसका एक ही रास्ता है: यह पानी है।</string>
+    <string name="hint_sand_exit">इस रेत को किसी संख्या तक पहुँचना है और इसका एक ही रास्ता है: यह द्वीप है।</string>
+    <string name="hint_try_land">अगर यह द्वीप होता, तो %1$s। इसलिए यह पानी है।</string>
+    <string name="hint_try_water">अगर यह पानी होता, तो %1$s। इसलिए यह द्वीप है।</string>
+    <string name="hint_wrong">चमकता खाना गलत रंगा है: उसे ठीक करें।</string>
+    <string name="hint_none">यहाँ कोई सुझाव नहीं: आपकी बारी।</string>
+    <string name="dead_end">लैगून भर गया, पर एक खाना गड़बड़ है। एक चाल वापस लें!</string>
+    <string name="upcoming">लेवल %1$d: %2$s</string>
+    <string name="feature_big_islands">बड़े द्वीप</string>
+    <string name="feature_reefs">चट्टानें, हमेशा पानी में</string>
+    <string name="feature_mystery">रहस्यमय द्वीप</string>
+
+    <!-- La règle qui casserait, dans une phrase -->
+    <string name="because_pool">पानी का एक वर्ग बन जाता</string>
+    <string name="because_cut">पानी कट जाता</string>
+    <string name="because_big">कोई द्वीप बहुत बड़ा हो जाता</string>
+    <string name="because_small">कोई द्वीप बहुत छोटा रह जाता</string>
+    <string name="because_two">किसी द्वीप में दो संख्याएँ होतीं</string>
+    <string name="because_none">किसी द्वीप में कोई संख्या न होती</string>
+
+    <!-- Pause -->
+    <string name="pause_title">रुका हुआ</string>
+    <string name="pause_saved">आपका खेल हर खाने के साथ सहेजा गया है।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">होम</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">लैगून बन गया!</string>
+    <string name="win_title_1">सारे द्वीप!</string>
+    <string name="win_title_2">शांत समुद्र!</string>
+    <string name="win_title_3">बढ़िया ज्वार!</string>
+    <string name="win_title_4">दिशा पक्की!</string>
+    <string name="win_title_5">ज़मीन दिखी!</string>
+    <string name="win_title_6">साफ़ पानी!</string>
+    <string name="win_title_7">शाबाश, कप्तान!</string>
+    <string name="win_praise_3">न मदद, न कोई चाल वापस: शानदार।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: बहुत खूब।</string>
+    <string name="win_praise_1">लैगून बन गया, थोड़ी मदद के साथ।</string>
+    <plurals name="win_water">
+        <item quantity="one">पानी का %1$d खाना, एक साथ जुड़ा, एक भी ज़्यादा नहीं।</item>
+        <item quantity="other">पानी के %1$d खाने, एक साथ जुड़े, एक भी ज़्यादा नहीं।</item>
+    </plurals>
+    <string name="win_chest_open">घोंसले से बच्चा निकला! “%1$s” का कछुआ आपकी डायरी में जुड़ गया।</string>
+    <string name="win_unlock">अगले लेवल में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Échec : la règle enfreinte -->
+    <string name="lost_pool_title">पानी का वर्ग!</string>
+    <string name="lost_pool_text">चार पानी वाले खानों का वर्ग मना है: उनमें से एक द्वीप है।</string>
+    <string name="lost_cut_title">पानी कट गया!</string>
+    <string name="lost_cut_text">सारा पानी एक साथ जुड़ा होना चाहिए। यहाँ एक पोखर बाकी से कटा हुआ है।</string>
+    <string name="lost_big_title">द्वीप बहुत बड़ा!</string>
+    <string name="lost_big_text">इस द्वीप में उसकी संख्या से ज़्यादा खाने हैं।</string>
+    <string name="lost_small_title">द्वीप बहुत छोटा!</string>
+    <string name="lost_small_text">पानी ने इस द्वीप को उसकी संख्या तक पहुँचने से पहले ही घेर लिया।</string>
+    <string name="lost_two_title">दो संख्याएँ, एक द्वीप!</string>
+    <string name="lost_two_text">हर द्वीप में बस एक संख्या होती है: उन्हें पानी से अलग करें।</string>
+    <string name="lost_none_title">बिना संख्या का द्वीप!</string>
+    <string name="lost_none_text">यह रेत बिना संख्या के घिर गई है: हर द्वीप में एक संख्या होती है।</string>
+    <string name="lost_undo">आखिरी चाल वापस लें</string>
+    <string name="lost_restart">फिर से शुरू करें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">हर संख्या उतने ही आकार के द्वीप का बीज है। हर द्वीप में बस एक संख्या होती है।</string>
+    <string name="how_2">खाना छुएँ: पानी। फिर से: पक्की रेत, द्वीप का हिस्सा। फिर से: खाना साफ़।</string>
+    <string name="how_3">सारा पानी एक साथ जुड़ा रहता है, और कभी 2×2 का वर्ग नहीं बनाता।</string>
+    <string name="how_4">वापस लेना, संकेत और फिर से शुरू करना मुफ़्त और बेहिसाब हैं।</string>
+    <string name="settings_fair">यहाँ न ज़बरदस्ती के विज्ञापन, न जानें, न इंतज़ार, न खाता। सब कुछ ऑफ़लाइन चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet de la lagune -->
+    <string name="album_title">लैगून की डायरी</string>
+    <string name="album_progress">%1$d / %2$d लेवल</string>
+    <string name="album_locked">लेवल %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">कछुआ निकल आया</string>
+    <string name="album_stamp_todo">घोंसला अभी बाकी</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और खुले समुद्र में %1$d लेवल जीता।</item>
+        <item quantity="other">और खुले समुद्र में %1$d लेवल जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>
